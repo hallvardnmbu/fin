@@ -197,7 +197,6 @@ button.itemAction:is(:hover, :focus) .listItemBody .secondary * {
 }
 /* Menu items. E.g., settings page. */
 .show-focus:is(:focus, :hover):not(.card):not(button):not(.subtitleSync *):has(.listItem) {
-  color: var(--text) !important;
   text-decoration: unset !important;
 }
 
@@ -210,7 +209,8 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
    Inputs
    ========================================================================== */
 
-*:has(.listItem) {
+.paperList,
+.listItem-border {
   border: unset !important;
 }
 
@@ -402,6 +402,7 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
   font-size: 1em !important;
 }
 .upNextContainer .upNextDialog-countdownText {
+  color: var(--focus) !important;
   font-size: 2em !important;
 }
 .upNextDialog-buttons {
@@ -510,7 +511,10 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
   background: transparent !important;
   border-left: var(--border) solid var(--text) !important;
 }
-/* TODO: Improve filterDialogContent: library -> filter button. */
+/* TODO: Re-add once: library -> filter button has been fixed to work on TV in source. */
+div:has(> .btnFilter) {
+  display: none !important;
+}
 
 /* Dividers in modal content for separating options. */
 .actionsheetDivider {
