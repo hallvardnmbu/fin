@@ -71,7 +71,8 @@ body {
 .detailRibbon,
 .detailPageSecondaryContainer,
 .skinHeader,
-.skinHeader.semiTransparent {
+.skinHeader.semiTransparent,
+.MuiChip-root {
   background: transparent !important;
 }
 
@@ -254,12 +255,13 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
 .inputContainer textarea {
   align-content: center !important;
   padding-left: var(--radius) !important;
+  border: var(--border) solid transparent !important;
 }
 .inputContainer input {
   border: var(--border) solid transparent; /* Prevent effect on focus. */
 }
 :is(.inputContainer input, .inputContainer textarea, .selectContainer select):is(:focus, :hover) {
-  border: var(--border) solid var(--background) !important;
+  border-color: var(--background) !important;
   box-shadow:
     0 0 var(--offset) var(--contrast),
     0 0 var(--radius) var(--glow);
@@ -496,7 +498,7 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
 .actionSheetScroller,
 .dialogContentInner,
 .subtitleSyncContainer,
-.filterDialogContent {
+.MuiList-root {
   box-sizing: border-box !important;
   background: var(--background) !important;
   border: var(--border) solid var(--text) !important;
@@ -527,7 +529,8 @@ div:has(> .btnFilter) {
   position: fixed !important;
   height: 100% !important;
 }
-.formDialogContent {
+.formDialogContent,
+.MuiList-root {
   padding: unset !important;
   align-self: center !important;
 }
@@ -588,7 +591,8 @@ div:has(> .btnFilter) {
    Misc
    ========================================================================== */
 
-.alphaPicker {
+.alphaPicker,
+.alphaPicker-fixed-right  {
   display: none !important;
 }
 .padded-right-withalphapicker {
