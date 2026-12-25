@@ -13,6 +13,11 @@
   --contrast: #e0e0e0;
   --glow: #822659;
 
+  --modal-edge: #383838;
+  --modal-hover: #242424;
+  --modal-radius: calc(2 * var(--radius));
+  --modal-padding: var(--spacing);
+
   --jf-palette-primary-main: var(--text);
   --jf-palette-primary-light: var(--text);
   --jf-palette-primary-dark: var(--transparent);
@@ -121,17 +126,12 @@ h1.parentName {
 .ratingbutton-icon-withrating {
   color: var(--glow) !important;
 }
-.dialogContentInner .listItemIcon {
-  background: var(--focus) !important;
-  margin: unset !important;
-}
 .subtitleFeaturePillow {
   background: orange !important;
 }
 
 .emby-scrollbuttons-button,
-.cardOverlayButton,
-.actionSheetContent {
+.cardOverlayButton {
   padding: var(--offset) !important;
 }
 .cardOverlayButton {
@@ -390,32 +390,6 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
   margin-bottom: var(--radius) !important;
 }
 
-/* Next episode. */
-.upNextContainer {
-  color: var(--focus) !important;
-  background: var(--transparent) !important;
-
-  border: var(--border) solid var(--focus) !important;
-  border-radius: calc(2 * var(--radius)) !important;
-}
-.upNextContainer.upNextDialog h2 {
-  display: flex !important;
-  flex-direction: column !important; /* Force countdown on next line/below */
-  font-size: 1em !important;
-}
-.upNextContainer .upNextDialog-countdownText {
-  color: var(--focus) !important;
-  font-size: 2em !important;
-}
-.upNextDialog-buttons {
-  margin-top: unset !important;
-  gap: 1em !important;
-}
-.upNextDialog-buttons button {
-  margin: unset !important;
-  padding: unset !important;
-}
-
 /* ==========================================================================
    Cards
    ========================================================================== */
@@ -483,113 +457,427 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
    Modals
    ========================================================================== */
 
-/* Behind the modals. */
-.dialogBackdrop,
+/* One surface per popup; keep Jellyfin's backdrop, focus and close handlers.
+ * Classic/TV uses emby dialogs; Jellyfin 12+ also uses MUI. Keep the
+ * selectors independent so older browsers can parse the classic rules. */
+.dialogBackdrop {
+  background: #000 !important;
+  box-shadow: none !important;
+}
 .dialog {
   box-shadow: none !important;
-  background: transparent !important;
 }
-/* The actual container for modals. */
 .dialogContainer {
-  background: var(--transparent) !important;
-  -webkit-backdrop-filter: blur(var(--radius)) !important;
-  backdrop-filter: blur(var(--radius)) !important;
-}
-.actionSheetScroller,
-.dialogContentInner,
-.subtitleSyncContainer,
-.MuiList-root {
-  box-sizing: border-box !important;
-  background: var(--background) !important;
-  border: var(--border) solid var(--text) !important;
-  border-radius: var(--radius) !important;
-  box-shadow: none !important;
-}
-.actionSheetScroller,
-.subtitleSyncContainer {
-  margin: auto !important;
-}
-.collapseContent {
   background: transparent !important;
-  border-left: var(--border) solid var(--text) !important;
 }
-/* TODO: Re-add once: library -> filter button has been fixed to work on TV in source. */
-div:has(> .btnFilter) {
+
+/* Only full-screen overlays need blur. A single layer is cheaper than
+ * blurring each panel, and the native dim backdrop remains on older TVs. */
+.dialogContainer:has(> .formDialog.dialog-fullscreen),
+.dialogContainer:has(> .formDialog.dialog-small),
+.dialogContainer:has(> .formDialog.dialog-fullscreen-lowres),
+.dialogContainer:has(> .actionsheet-fullscreen) {
+  -webkit-backdrop-filter: blur(var(--radius));
+  backdrop-filter: blur(var(--radius));
+}
+
+/* Shared panel chrome. Never apply this to ordinary MUI lists or drawers. */
+.dialog.formDialog,
+.dialog.promptDialog,
+.actionSheetContent,
+.MuiDialog-paper,
+.MuiPopover-paper,
+.subtitleSyncContainer,
+.upNextContainer {
+  box-sizing: border-box !important;
+  color: var(--text) !important;
+  background: var(--background) !important;
+  background-image: none !important;
+  border: 1px solid var(--modal-edge) !important;
+  border-radius: var(--modal-radius) !important;
+  box-shadow: 0 0.75em 2em rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Classic form dialogs: one bounded flex column, with a scrolling body.
+ * Full-screen and small dialogs use the same inset panel on all layouts. */
+.dialog.formDialog {
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  width: 92% !important;
+  max-width: 36em !important;
+  height: auto !important;
+  max-height: 90% !important;
+  margin: 0 !important;
+  /* A few classic sort/filter dialogs lack a separate content wrapper. */
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+.dialog.formDialog.dialog-fixedSize {
+  max-width: 54em !important;
+  height: 88% !important;
+}
+.dialog.formDialog.align-items-center.justify-content-center {
+  max-width: 32em !important;
+  height: auto !important;
+}
+.formDialog .formDialogHeader,
+.MuiDialog-paper .MuiDialogTitle-root {
+  box-sizing: border-box !important;
+  flex: 0 0 auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  padding: var(--modal-padding) !important;
+  color: var(--contrast) !important;
+  background: var(--background) !important;
+  border-bottom: 1px solid var(--modal-edge) !important;
+  font-weight: 600 !important;
+}
+.formDialog .formDialogHeader {
+  width: 100%;
+}
+.formDialog .formDialogHeader-clear:has(> .formDialogHeaderTitle.hide) {
   display: none !important;
 }
-
-/* Dividers in modal content for separating options. */
-.actionsheetDivider {
-  height: var(--border) !important;
-  background: var(--text) !important;
+.formDialog .formDialogHeaderTitle {
+  min-width: 0;
+  margin: 0 0.5em !important;
+  overflow-wrap: break-word;
 }
-
-/* Fullscreen modal. */
-.dialog.formDialog {
-  position: fixed !important;
-  height: 100% !important;
+.formDialog .formDialogHeader button {
+  flex: 0 0 auto !important;
 }
-.formDialogContent,
-.MuiList-root {
-  padding: unset !important;
-  align-self: center !important;
+.formDialog .formDialogContent {
+  box-sizing: border-box !important;
+  min-height: 0 !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  scroll-padding-bottom: 5em;
 }
-.dialogContentInner {
-  padding: var(--spacing) !important;
-  /* Bottom margin includes header and footer and spacing. */
-  margin: var(--spacing) var(--spacing) calc(6 * var(--spacing)) !important;
-}
-.formDialogHeader,
-.formDialogFooter {
-  height: calc(2 * var(--spacing)) !important;
-  background: var(--transparent) !important;
-}
-.formDialogFooter {
-  /* Undo the TV layout's relative, centered footer. */
-  position: absolute !important;
-  align-items: flex-end !important;
-  padding: var(--spacing) !important;
-}
-.formDialogHeader button,
-.formDialogFooter button {
+.formDialog .dialogContentInner {
+  box-sizing: border-box !important;
+  padding: var(--modal-padding) !important;
+  margin: 0 auto !important;
   background: transparent !important;
-  flex-basis: unset !important;
-  padding: unset !important;
-  width: unset !important;
+  border: 0 !important;
+  box-shadow: none !important;
 }
 
-/* Items in the modals. */
-.dialog .listItem {
+/* Direct footers stay below the scroll area. Nested form footers keep
+ * their natural position (and remain reachable using the TV focus engine).
+ * Sticky is a progressive enhancement for mouse/touch clients only. */
+.formDialog .formDialogFooter,
+.MuiDialog-paper .MuiDialogActions-root {
+  box-sizing: border-box !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  height: auto !important;
+  padding: 0.65em var(--modal-padding) !important;
+  margin: 0 !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  flex-wrap: wrap !important;
   background: var(--background) !important;
+  border-top: 1px solid var(--modal-edge) !important;
 }
-.dialog .listItem button,
-.dialog.formDialog button {
+.formDialog .formDialogFooter {
+  position: static !important;
+}
+.formDialog .formDialogContent .formDialogFooter {
+  margin-top: var(--spacing) !important;
+  padding-right: 0 !important;
+  padding-left: 0 !important;
+}
+html:not(.layout-tv) .formDialogContent .formDialogFooter {
+  position: -webkit-sticky !important;
+  position: sticky !important;
+  bottom: 0 !important;
+}
+.layout-tv .formDialogContent .formDialogFooter {
+  position: static !important;
+}
+.formDialog .formDialogFooter-vertical {
+  flex-direction: column !important;
+  align-items: stretch !important;
+}
+.formDialog .formDialogFooter .fieldDescription {
+  margin: 0.25em 0.5em 0.75em !important;
+}
+.formDialog .formDialogFooter button,
+.MuiDialog-paper .MuiDialogActions-root button {
+  box-sizing: border-box !important;
+  flex: 0 1 auto !important;
+  min-width: 5em !important;
+  max-width: 100% !important;
+  width: auto !important;
+  min-height: 2.5em !important;
+  margin: 0.25em !important;
+  padding: 0.5em 1em !important;
+  border-radius: var(--radius) !important;
+  border: 1px solid var(--modal-edge) !important;
   background: transparent !important;
+  color: var(--contrast) !important;
+  white-space: normal !important;
+  text-transform: none !important;
+  text-shadow: none !important;
 }
-.dialog.formDialog button {
-  border: unset !important;
+.formDialog .formDialogFooter-vertical button {
+  width: 100% !important;
+  margin: 0.25em 0 !important;
+}
+.formDialog .formDialogFooter button.button-submit,
+.MuiDialog-paper .MuiDialogActions-root button.MuiButton-containedPrimary {
+  background: var(--contrast) !important;
+  border-color: var(--contrast) !important;
+  color: var(--background) !important;
+  font-weight: 600 !important;
+}
+.MuiDialog-paper .MuiDialogActions-root button.MuiButton-containedError {
+  background: #8c3140 !important;
+  border-color: #bf6472 !important;
+  color: #fff !important;
+}
+.formDialog .formDialogFooter button.button-submit span,
+.MuiDialog-paper .MuiDialogActions-root button.MuiButton-containedPrimary span {
+  color: inherit !important;
+  text-shadow: none !important;
+}
+.formDialog .formDialogFooter button:disabled,
+.MuiDialog-paper .MuiDialogActions-root button:disabled {
+  opacity: 0.45 !important;
 }
 
-.dialog .listItem *:focus,
-.dialog .listItem *:hover {
-  color: var(--focus) !important;
+/* The older remote-play prompt has a single scrolling content wrapper. */
+.dialog.promptDialog {
+  max-width: 92% !important;
+  max-height: 90% !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+.dialog.promptDialog .promptDialogButton {
+  margin: 0.25em !important;
+  padding: 0.5em 0.8em !important;
+  border: 1px solid var(--modal-edge) !important;
+  border-radius: var(--radius) !important;
+  white-space: normal !important;
+}
+.dialog.promptDialog .promptDialogContent > div:last-child {
+  flex-wrap: wrap;
 }
 
-.dialogContentInner > div {
+/* Action sheets: the title and optional cancel action sit outside the
+ * scroller. Do not change the parent position (anchored menus use JS). */
+.dialog.actionSheet {
+  background: transparent !important;
+  border: 0 !important;
+  overflow: hidden !important;
+}
+.dialog.actionsheet-not-fullscreen {
+  border: 1px solid var(--modal-edge) !important;
+  background: var(--background) !important;
+  border-radius: var(--modal-radius) !important;
+  box-shadow: 0 0.75em 2em rgba(0, 0, 0, 0.35) !important;
+}
+.actionsheet-not-fullscreen .actionSheetContent {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.actionSheetContent {
+  box-sizing: border-box !important;
+  min-height: 0 !important;
+  max-width: 100% !important;
+  padding: 0.35em !important;
+  overflow: hidden !important;
+}
+.actionSheetTitle {
+  color: var(--contrast) !important;
+  font-size: 1.1em !important;
+  font-weight: 600 !important;
+  margin: 0 !important;
+  padding: 0.75em !important;
+  border-bottom: 1px solid var(--modal-edge) !important;
+  align-self: stretch !important;
+  overflow-wrap: break-word;
+}
+.actionSheetText {
+  padding: 0.75em !important;
+  margin: 0 !important;
+}
+.actionSheetScroller {
+  box-sizing: border-box !important;
+  min-height: 0 !important;
+  min-width: 0;
+  flex: 0 1 auto !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  overflow-y: auto !important;
+}
+.actionsheet-fullscreen .actionSheetContent {
+  flex: 0 1 auto !important;
+  align-self: center !important;
+  width: 70% !important;
+  max-width: 32em !important;
+  max-height: 82% !important;
+}
+.actionsheet-fullscreen .actionSheetScroller-tv {
+  max-height: none !important;
+  max-width: none !important;
   width: 100% !important;
 }
-.dialogContentInner h2 {
-  margin: 0 0 var(--spacing) 0 !important;
+.actionSheetContent .buttons .btnCloseActionSheet {
+  position: static !important;
+  padding: 0.55em 1em !important;
+}
+.actionsheetDivider {
+  height: 1px !important;
+  background: var(--modal-edge) !important;
+}
+.dialog .actionSheetMenuItem {
+  min-height: 2.65em !important;
+}
+.dialog .actionSheetMenuItem,
+.dialog .listItem {
+  border-radius: var(--radius) !important;
+}
+.dialog .listItemIcon {
+  background: var(--modal-hover) !important;
 }
 
-/* Targets modals which are assumed to be non-scrollable (on TV). */
-.dialogContentInner:not(:has(.formDialogFooter)):not(:has(button)) {
-  font-size: 0.5rem !important;
+/* React/MUI dialogs and anchored popovers in 12+. Leave MUI's portal,
+ * positioning, max-height and focus management intact. */
+.MuiDialog-paper {
+  margin: var(--spacing) !important;
+  max-height: calc(100% - var(--spacing) - var(--spacing)) !important;
+}
+.MuiDialog-paperFullScreen {
+  width: 92% !important;
+  height: 88% !important;
+  max-width: 54em !important;
+}
+.MuiDialog-root > .MuiBackdrop-root {
+  background-color: rgba(0, 0, 0, 0.5) !important;
+  -webkit-backdrop-filter: blur(var(--radius));
+  backdrop-filter: blur(var(--radius));
+}
+.MuiDialog-paper .MuiDialogContent-root {
+  min-height: 0 !important;
+  padding: var(--modal-padding) !important;
+  border: 0 !important;
+}
+.MuiPopover-paper .MuiList-root {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0.35em !important;
+}
+.MuiPopover-paper .MuiMenuItem-root {
+  min-height: 2.65em;
+  border-radius: var(--radius) !important;
+  color: var(--text) !important;
+}
+
+/* Visible focus for a remote, keyboard or mouse. Avoid dependence on
+ * :is(), :has() or :focus-visible for essential legacy focus styling. */
+.dialog.formDialog button:focus,
+.dialog.formDialog button:hover,
+.dialog.promptDialog button:focus,
+.dialog.promptDialog button:hover,
+.dialog.actionSheet button:focus,
+.dialog.actionSheet button:hover,
+.MuiDialog-paper button:focus,
+.MuiDialog-paper button.Mui-focusVisible,
+.MuiPopover-paper .MuiMenuItem-root:focus,
+.MuiPopover-paper .MuiMenuItem-root:hover,
+.MuiPopover-paper .MuiMenuItem-root.Mui-focusVisible {
+  outline: 2px solid var(--contrast) !important;
+  outline-offset: -2px !important;
+  text-shadow: none !important;
+}
+.dialog .actionSheetMenuItem:focus,
+.dialog .actionSheetMenuItem:hover,
+.MuiPopover-paper .MuiMenuItem-root:focus,
+.MuiPopover-paper .MuiMenuItem-root:hover {
+  background: var(--modal-hover) !important;
+}
+.formDialog .formDialogFooter button.button-submit:focus,
+.formDialog .formDialogFooter button.button-submit:hover,
+.MuiDialog-paper .MuiDialogActions-root button.MuiButton-containedPrimary:focus,
+.MuiDialog-paper .MuiDialogActions-root button.MuiButton-containedPrimary:hover {
+  background: var(--contrast) !important;
+  color: var(--background) !important;
+  outline-color: var(--glow) !important;
+}
+
+/* Playback popups are compact, not modal overlays. */
+.subtitleSyncContainer {
+  max-width: 92% !important;
+  min-width: 0 !important;
+  width: 28em !important;
+}
+.upNextContainer {
+  max-width: 92vw !important;
+}
+.upNextContainer.upNextDialog h2 {
+  display: flex !important;
+  flex-direction: column !important;
+  font-size: 1em !important;
+}
+.upNextContainer .upNextDialog-countdownText {
+  color: var(--focus) !important;
+  font-size: 2em !important;
+}
+.upNextDialog-title,
+.upNextDialog-buttons {
+  max-width: 100% !important;
+}
+.upNextDialog-buttons {
+  flex-wrap: wrap;
+}
+.upNextDialog-buttons button {
+  margin: 0.25em !important;
+  padding: 0.5em 0.8em !important;
+  border-radius: var(--radius) !important;
+  border: 1px solid var(--modal-edge) !important;
+}
+
+@media (max-width: 40em) {
+  .dialog.formDialog {
+    width: calc(100% - 1rem) !important;
+    max-height: calc(100% - 1rem) !important;
+  }
+  .dialog.formDialog.dialog-fixedSize {
+    height: calc(100% - 1rem) !important;
+  }
+  .formDialog .formDialogFooter,
+  .MuiDialog-paper .MuiDialogActions-root {
+    justify-content: center !important;
+  }
+  .formDialog .formDialogFooter button,
+  .MuiDialog-paper .MuiDialogActions-root button {
+    flex-grow: 1 !important;
+  }
 }
 
 /* ==========================================================================
    Misc
    ========================================================================== */
+
+/* Preserve the existing workaround for the legacy library filter on TV. */
+div:has(> .btnFilter) {
+  display: none !important;
+}
+
+.collapseContent {
+  background: transparent !important;
+  border-left: var(--border) solid var(--text) !important;
+}
 
 .alphaPicker,
 .alphaPicker-fixed-right  {
