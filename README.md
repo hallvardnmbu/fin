@@ -75,8 +75,9 @@ Use an **absolute URL**, not a relative one as some clients fail to resolve rela
 
 The `Modals` section in `stylesheet.css` is the single place to maintain
 popup surfaces, headers, scrolling content, actions, remote focus and
-playback popups. The `--modal-*` variables at the top control their shared
-appearance.
+playback popups. Modals reuse the theme’s `--radius`, `--border`,
+`--spacing` and `--offset` for geometry. The `--modal-edge` and
+`--modal-hover` colors are shared by all popup surfaces and options.
 
 Classic Jellyfin Web (including the 10.11.x TV layout) uses `formDialog`
 and `actionSheet` classes; Jellyfin 12.x Modern also uses MUI Dialog,
@@ -96,5 +97,7 @@ Suggested quick check after updating the imported CSS:
 - Tizen (classic): open the same menus, move focus with the remote, scroll
   to the last option/Save, and use Back to close. Check that the active
   focus outline is visible and playback menus do not obscure the video.
+  Menu icons must remain transparent, showing the row’s background only
+  when that row is hovered or focused.
 - Modern: open an MUI confirmation and library popover; ensure normal
   (non-popup) lists are unaffected.
