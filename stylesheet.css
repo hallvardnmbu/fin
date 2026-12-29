@@ -154,19 +154,35 @@ form button {
   color: var(--contrast) !important;
 }
 
-/* Glow on hover/focus. */
+/* Keep contrast on interaction, independent of the optional glow. */
 .selectLabelFocused,
 :is(.emby-button, button.itemAction, button.show-focus, button:not(.cardBox button)):is(:hover, :focus),
 :is(button.show-focus, button.MuiButton-root):is(:hover, :focus) span {
   color: var(--contrast) !important;
-  text-shadow:
-    0 0 var(--radius) var(--contrast),
-    0 0 var(--radius) var(--glow),
-    0 0 var(--spacing) var(--glow);
 }
-/* Unset glow on specific children. */
-button.itemAction:is(:hover, :focus) .listItemBody .secondary * {
-  text-shadow: none !important;
+
+/* Only unframed controls get a subtle glow. Cards, links, lists,
+ * forms and popups already have their own interaction states. */
+:is(.paper-icon-button-light, [is="paper-icon-button-light"], .emby-scrollbuttons-button, .button-flat, .MuiIconButton-root, .MuiButton-text):is(:hover, :focus):not(:disabled):not(:is(
+  .card, .card *, .cardBox *, .cardText, .cardText *, .textActionButton, .button-link, .emby-tab-button,
+  form *, .inputContainer *, .selectContainer *, .checkboxContainer *, .MuiFormControl-root *, .MuiFormGroup-root *,
+  .listItem, .listItem *, .MuiList-root *, .MuiListItem-root *, .MuiListItemButton-root *,
+  .dialog *, .subtitleSync *, .MuiDialog-paper *, .MuiPopover-paper *,
+  .MuiButton-contained, .MuiButton-outlined
+)) {
+  text-shadow: 0 0 var(--offset) var(--glow);
+}
+
+/* Keep a clear focus ring where removing glow would otherwise hide focus. */
+form button:not(:disabled):hover,
+form button:not(:disabled):focus,
+.cardOverlayButton:focus,
+.cardOverlayFab-primary:focus,
+.btnCardOptions:focus,
+.listItemButton:focus,
+.listItemImageButton:focus {
+  outline: var(--border) solid var(--contrast) !important;
+  outline-offset: var(--offset);
 }
 
 .emby-tab-button-active:is(:focus, :hover) {
@@ -229,12 +245,11 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
   width: 100% !important;
   height: 100% !important;
 }
-.emby-checkbox:is(:hover, :focus) ~ .checkboxOutline,
-.emby-checkbox:is(:hover, :focus) ~ .checkboxOutline .checkboxIcon-checked {
-  box-shadow:
-    0 0 var(--radius) var(--focus),
-    0 0 var(--radius) var(--glow),
-    0 0 var(--spacing) var(--glow);
+.emby-checkbox-label:hover .emby-checkbox:not(:disabled) ~ .checkboxOutline,
+.emby-checkbox:focus ~ .checkboxOutline {
+  outline: var(--border) solid var(--contrast);
+  outline-offset: var(--offset);
+  box-shadow: none !important;
 }
 
 /* Radio. */
@@ -261,10 +276,8 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
   border: var(--border) solid transparent; /* Prevent effect on focus. */
 }
 :is(.inputContainer input, .inputContainer textarea, .selectContainer select):is(:focus, :hover) {
-  border-color: var(--background) !important;
-  box-shadow:
-    0 0 var(--offset) var(--contrast),
-    0 0 var(--radius) var(--glow);
+  border-color: var(--contrast) !important;
+  box-shadow: none !important;
 }
 .selectArrowContainer {
   display: none !important;
@@ -360,11 +373,13 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
 }
 .mdl-slider-hoverthumb:is(:hover, :focus)::-webkit-slider-thumb {
   outline-color: var(--contrast);
-  box-shadow: 0 0 var(--spacing) 8px var(--glow) !important;
+  background: var(--contrast) !important;
+  box-shadow: none !important;
 }
 .mdl-slider-hoverthumb:is(:hover, :focus)::-moz-range-thumb {
   outline-color: var(--contrast);
-  box-shadow: 0 0 var(--spacing) 8px var(--glow) !important;
+  background: var(--contrast) !important;
+  box-shadow: none !important;
 }
 
 /* Chapters. */
@@ -474,6 +489,7 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
   outline: var(--offset) solid transparent !important;
 }
 .card.show-focus:not(.show-animation):focus .cardBox:not(.visualCardBox) .cardScalable,
+.card.show-focus:not(.show-animation):focus-within .cardBox:not(.visualCardBox) .cardScalable,
 .card.show-focus:not(.show-animation):hover .cardBox:not(.visualCardBox) .cardScalable {
   /* Show the outline on focus. */
   outline-color: var(--contrast) !important;
