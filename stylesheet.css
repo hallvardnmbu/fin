@@ -15,8 +15,6 @@
 
   --modal-edge: #383838;
   --modal-hover: #242424;
-  --modal-radius: calc(2 * var(--radius));
-  --modal-padding: var(--spacing);
 
   --jf-palette-primary-main: var(--text);
   --jf-palette-primary-light: var(--text);
@@ -493,8 +491,8 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
   color: var(--text) !important;
   background: var(--background) !important;
   background-image: none !important;
-  border: 1px solid var(--modal-edge) !important;
-  border-radius: var(--modal-radius) !important;
+  border: var(--border) solid var(--modal-edge) !important;
+  border-radius: var(--radius) !important;
   box-shadow: 0 0.75em 2em rgba(0, 0, 0, 0.35) !important;
 }
 
@@ -529,10 +527,10 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
   flex: 0 0 auto !important;
   min-width: 0 !important;
   height: auto !important;
-  padding: var(--modal-padding) !important;
+  padding: var(--spacing) !important;
   color: var(--contrast) !important;
   background: var(--background) !important;
-  border-bottom: 1px solid var(--modal-edge) !important;
+  border-bottom: var(--border) solid var(--modal-edge) !important;
   font-weight: 600 !important;
 }
 .formDialog .formDialogHeader {
@@ -543,7 +541,7 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
 }
 .formDialog .formDialogHeaderTitle {
   min-width: 0;
-  margin: 0 0.5em !important;
+  margin: 0 var(--radius) !important;
   overflow-wrap: break-word;
 }
 .formDialog .formDialogHeader button {
@@ -562,7 +560,7 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
 }
 .formDialog .dialogContentInner {
   box-sizing: border-box !important;
-  padding: var(--modal-padding) !important;
+  padding: var(--spacing) !important;
   margin: 0 auto !important;
   background: transparent !important;
   border: 0 !important;
@@ -578,13 +576,13 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
   flex: 0 0 auto !important;
   width: 100% !important;
   height: auto !important;
-  padding: 0.65em var(--modal-padding) !important;
+  padding: 0.65em var(--spacing) !important;
   margin: 0 !important;
   align-items: center !important;
   justify-content: flex-end !important;
   flex-wrap: wrap !important;
   background: var(--background) !important;
-  border-top: 1px solid var(--modal-edge) !important;
+  border-top: var(--border) solid var(--modal-edge) !important;
 }
 .formDialog .formDialogFooter {
   position: static !important;
@@ -607,7 +605,7 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
   align-items: stretch !important;
 }
 .formDialog .formDialogFooter .fieldDescription {
-  margin: 0.25em 0.5em 0.75em !important;
+  margin: var(--offset) var(--radius) calc(var(--spacing) - var(--offset)) !important;
 }
 .formDialog .formDialogFooter button,
 .MuiDialog-paper .MuiDialogActions-root button {
@@ -617,10 +615,10 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
   max-width: 100% !important;
   width: auto !important;
   min-height: 2.5em !important;
-  margin: 0.25em !important;
-  padding: 0.5em 1em !important;
+  margin: var(--offset) !important;
+  padding: var(--radius) var(--spacing) !important;
   border-radius: var(--radius) !important;
-  border: 1px solid var(--modal-edge) !important;
+  border: var(--border) solid var(--modal-edge) !important;
   background: transparent !important;
   color: var(--contrast) !important;
   white-space: normal !important;
@@ -629,7 +627,7 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
 }
 .formDialog .formDialogFooter-vertical button {
   width: 100% !important;
-  margin: 0.25em 0 !important;
+  margin: var(--offset) 0 !important;
 }
 .formDialog .formDialogFooter button.button-submit,
 .MuiDialog-paper .MuiDialogActions-root button.MuiButton-containedPrimary {
@@ -661,9 +659,9 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
   overflow-x: hidden !important;
 }
 .dialog.promptDialog .promptDialogButton {
-  margin: 0.25em !important;
-  padding: 0.5em 0.8em !important;
-  border: 1px solid var(--modal-edge) !important;
+  margin: var(--offset) !important;
+  padding: var(--radius) calc(var(--spacing) - var(--offset)) !important;
+  border: var(--border) solid var(--modal-edge) !important;
   border-radius: var(--radius) !important;
   white-space: normal !important;
 }
@@ -679,9 +677,9 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
   overflow: hidden !important;
 }
 .dialog.actionsheet-not-fullscreen {
-  border: 1px solid var(--modal-edge) !important;
+  border: var(--border) solid var(--modal-edge) !important;
   background: var(--background) !important;
-  border-radius: var(--modal-radius) !important;
+  border-radius: var(--radius) !important;
   box-shadow: 0 0.75em 2em rgba(0, 0, 0, 0.35) !important;
 }
 .actionsheet-not-fullscreen .actionSheetContent {
@@ -692,7 +690,7 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
   box-sizing: border-box !important;
   min-height: 0 !important;
   max-width: 100% !important;
-  padding: 0.35em !important;
+  padding: var(--offset) !important;
   overflow: hidden !important;
 }
 .actionSheetTitle {
@@ -700,13 +698,13 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
   font-size: 1.1em !important;
   font-weight: 600 !important;
   margin: 0 !important;
-  padding: 0.75em !important;
-  border-bottom: 1px solid var(--modal-edge) !important;
+  padding: calc(var(--spacing) - var(--offset)) !important;
+  border-bottom: var(--border) solid var(--modal-edge) !important;
   align-self: stretch !important;
   overflow-wrap: break-word;
 }
 .actionSheetText {
-  padding: 0.75em !important;
+  padding: calc(var(--spacing) - var(--offset)) !important;
   margin: 0 !important;
 }
 .actionSheetScroller {
@@ -734,10 +732,10 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
 }
 .actionSheetContent .buttons .btnCloseActionSheet {
   position: static !important;
-  padding: 0.55em 1em !important;
+  padding: var(--radius) var(--spacing) !important;
 }
 .actionsheetDivider {
-  height: 1px !important;
+  height: var(--border) !important;
   background: var(--modal-edge) !important;
 }
 .dialog .actionSheetMenuItem {
@@ -747,8 +745,11 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
 .dialog .listItem {
   border-radius: var(--radius) !important;
 }
-.dialog .listItemIcon {
-  background: var(--modal-hover) !important;
+/* The interactive row owns its hover/focus surface, not its glyphs. */
+.dialog .listItemIcon,
+.MuiDialog-paper .MuiListItemIcon-root,
+.MuiPopover-paper .MuiListItemIcon-root {
+  background: transparent !important;
 }
 
 /* React/MUI dialogs and anchored popovers in 12+. Leave MUI's portal,
@@ -769,13 +770,13 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
 }
 .MuiDialog-paper .MuiDialogContent-root {
   min-height: 0 !important;
-  padding: var(--modal-padding) !important;
+  padding: var(--spacing) !important;
   border: 0 !important;
 }
 .MuiPopover-paper .MuiList-root {
   background: transparent !important;
   border: 0 !important;
-  padding: 0.35em !important;
+  padding: var(--offset) !important;
 }
 .MuiPopover-paper .MuiMenuItem-root {
   min-height: 2.65em;
@@ -796,14 +797,17 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
 .MuiPopover-paper .MuiMenuItem-root:focus,
 .MuiPopover-paper .MuiMenuItem-root:hover,
 .MuiPopover-paper .MuiMenuItem-root.Mui-focusVisible {
-  outline: 2px solid var(--contrast) !important;
-  outline-offset: -2px !important;
+  outline: calc(1.5 * var(--border)) solid var(--contrast) !important;
+  outline-offset: calc(-1.5 * var(--border)) !important;
   text-shadow: none !important;
 }
-.dialog .actionSheetMenuItem:focus,
-.dialog .actionSheetMenuItem:hover,
+/* Target actual clickable rows, including classic options inside forms.
+ * The extra list class also overrides the global transparent button hover. */
+.dialog .listItem.listItem-button:focus,
+.dialog .listItem.listItem-button:hover,
 .MuiPopover-paper .MuiMenuItem-root:focus,
-.MuiPopover-paper .MuiMenuItem-root:hover {
+.MuiPopover-paper .MuiMenuItem-root:hover,
+.MuiPopover-paper .MuiMenuItem-root.Mui-focusVisible {
   background: var(--modal-hover) !important;
 }
 .formDialog .formDialogFooter button.button-submit:focus,
@@ -841,19 +845,19 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
   flex-wrap: wrap;
 }
 .upNextDialog-buttons button {
-  margin: 0.25em !important;
-  padding: 0.5em 0.8em !important;
+  margin: var(--offset) !important;
+  padding: var(--radius) calc(var(--spacing) - var(--offset)) !important;
   border-radius: var(--radius) !important;
-  border: 1px solid var(--modal-edge) !important;
+  border: var(--border) solid var(--modal-edge) !important;
 }
 
 @media (max-width: 40em) {
   .dialog.formDialog {
-    width: calc(100% - 1rem) !important;
-    max-height: calc(100% - 1rem) !important;
+    width: calc(100% - var(--spacing)) !important;
+    max-height: calc(100% - var(--spacing)) !important;
   }
   .dialog.formDialog.dialog-fixedSize {
-    height: calc(100% - 1rem) !important;
+    height: calc(100% - var(--spacing)) !important;
   }
   .formDialog .formDialogFooter,
   .MuiDialog-paper .MuiDialogActions-root {
