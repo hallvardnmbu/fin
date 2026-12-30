@@ -15,7 +15,6 @@
   --glow: #822659;
 
   --modal-edge: #383838;
-  --modal-hover: #242424;
 
   --jf-palette-primary-main: var(--text);
   --jf-palette-primary-light: var(--text);
@@ -742,6 +741,7 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
 }
 .actionsheet-not-fullscreen .actionSheetContent {
   border: 0 !important;
+  border-radius: max(0px, calc(var(--radius) - var(--border))) !important;
   box-shadow: none !important;
 }
 .actionSheetContent {
@@ -799,11 +799,17 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
 .dialog .actionSheetMenuItem {
   min-height: 2.65em !important;
 }
-.dialog .actionSheetMenuItem,
 .dialog .listItem {
   border-radius: var(--radius) !important;
 }
-/* The interactive row owns its hover/focus surface, not its glyphs. */
+/* The menu row sits one panel border and one padding inset inside the
+ * outer curve. Keep the corner concentric even if theme tokens change. */
+.dialog.actionSheet .listItem,
+.MuiPopover-paper .MuiList-root .MuiMenuItem-root,
+.MuiPopover-paper .MuiList-root .MuiListItemButton-root {
+  border-radius: max(0px, calc(var(--radius) - var(--border) - var(--offset))) !important;
+}
+/* The interactive row owns its outline, not its glyphs. */
 .dialog .listItemIcon,
 .MuiDialog-paper .MuiListItemIcon-root,
 .MuiPopover-paper .MuiListItemIcon-root {
@@ -838,40 +844,57 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
 }
 .MuiPopover-paper .MuiMenuItem-root {
   min-height: 2.65em;
-  border-radius: var(--radius) !important;
+  border-radius: max(0px, calc(var(--radius) - var(--border))) !important;
   color: var(--text) !important;
 }
 
-/* Visible focus for a remote, keyboard or mouse. Avoid dependence on
- * :is(), :has() or :focus-visible for essential legacy focus styling. */
-.dialog.formDialog button:focus,
-.dialog.formDialog button:hover,
-.dialog.promptDialog button:focus,
-.dialog.promptDialog button:hover,
-.dialog.actionSheet button:focus,
-.dialog.actionSheet button:hover,
-.MuiDialog-paper button:focus,
-.MuiDialog-paper button.Mui-focusVisible,
-.MuiPopover-paper .MuiMenuItem-root:focus,
-.MuiPopover-paper .MuiMenuItem-root:hover,
-.MuiPopover-paper .MuiMenuItem-root.Mui-focusVisible {
+/* Rows keep the panel's surface in every state. The outline alone marks
+ * interaction; a selected MUI value keeps a quieter persistent outline. */
+.dialog .listItem.listItem-button,
+.dialog .listItem.listItem-button:hover,
+.dialog .listItem.listItem-button:focus,
+.dialog .listItem.listItem-button:active,
+.MuiDialog-paper .MuiMenuItem-root,
+.MuiDialog-paper .MuiListItemButton-root,
+.MuiPopover-paper .MuiMenuItem-root,
+.MuiPopover-paper .MuiListItemButton-root {
+  background: transparent !important;
+}
+:is(.MuiDialog-paper, .MuiPopover-paper) :is(.MuiMenuItem-root, .MuiListItemButton-root):is(.Mui-selected, [aria-selected="true"]):not(.Mui-disabled):not([aria-disabled="true"]) {
+  outline: var(--border) solid var(--focus) !important;
+  outline-offset: calc(-1 * var(--border)) !important;
+}
+
+/* Visible focus for a remote, keyboard or mouse. Keep the essential
+ * classic selectors separate from modern MUI's state selectors. */
+.dialog.formDialog button:not(:disabled):focus,
+.dialog.formDialog button:not(:disabled):hover,
+.dialog.formDialog button:not(:disabled):active,
+.dialog.promptDialog button:not(:disabled):focus,
+.dialog.promptDialog button:not(:disabled):hover,
+.dialog.promptDialog button:not(:disabled):active,
+.dialog.actionSheet button:not(:disabled):focus,
+.dialog.actionSheet button:not(:disabled):hover,
+.dialog.actionSheet button:not(:disabled):active,
+.dialog .listItem.listItem-button:not(:disabled):not([aria-disabled="true"]):focus,
+.dialog .listItem.listItem-button:not(:disabled):not([aria-disabled="true"]):hover,
+.dialog .listItem.listItem-button:not(:disabled):not([aria-disabled="true"]):active {
   outline: calc(1.5 * var(--border)) solid var(--contrast) !important;
   outline-offset: calc(-1.5 * var(--border)) !important;
   text-shadow: none !important;
 }
-/* Target actual clickable rows, including classic options inside forms.
- * The extra list class also overrides the global transparent button hover. */
-.dialog .listItem.listItem-button:focus,
-.dialog .listItem.listItem-button:hover,
-.MuiPopover-paper .MuiMenuItem-root:focus,
-.MuiPopover-paper .MuiMenuItem-root:hover,
-.MuiPopover-paper .MuiMenuItem-root.Mui-focusVisible {
-  background: var(--modal-hover) !important;
+.MuiDialog-paper button:not(:disabled):is(:focus, :hover, :active, .Mui-focusVisible),
+:is(.MuiDialog-paper, .MuiPopover-paper) :is(.MuiMenuItem-root, .MuiListItemButton-root):not(.Mui-disabled):not([aria-disabled="true"]):is(:focus, :hover, :active, .Mui-focusVisible) {
+  outline: calc(1.5 * var(--border)) solid var(--contrast) !important;
+  outline-offset: calc(-1.5 * var(--border)) !important;
+  text-shadow: none !important;
 }
 .formDialog .formDialogFooter button.button-submit:focus,
 .formDialog .formDialogFooter button.button-submit:hover,
+.formDialog .formDialogFooter button.button-submit:active,
 .MuiDialog-paper .MuiDialogActions-root button.MuiButton-containedPrimary:focus,
-.MuiDialog-paper .MuiDialogActions-root button.MuiButton-containedPrimary:hover {
+.MuiDialog-paper .MuiDialogActions-root button.MuiButton-containedPrimary:hover,
+.MuiDialog-paper .MuiDialogActions-root button.MuiButton-containedPrimary:active {
   background: var(--contrast) !important;
   color: var(--background) !important;
   outline-color: var(--glow) !important;
