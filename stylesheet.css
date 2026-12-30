@@ -16,7 +16,6 @@
   --glow: #822659;
 
   --modal-edge: #383838;
-  --modal-hover: #242424;
 
   --jf-palette-primary-main: var(--text);
   --jf-palette-primary-light: var(--text);
@@ -25,6 +24,10 @@
   --jf-palette-text-secondary: var(--text);
   --jf-palette-background-default: var(--background);
   --jf-palette-background-paper: var(--popup);
+}
+
+.layout-tv {
+  --motion: 1ms;
 }
 
 @font-face {
@@ -63,29 +66,10 @@ body {
   -webkit-animation: none !important;
 }
 
-/* Keep decorative fades short; retain animationend/transitionend for
- * Jellyfin's backdrop cleanup and dialog focus lifecycle. */
-.layout-tv {
-  --motion: 1ms;
-}
+/* Shorten fades without removing Jellyfin's animationend events. */
 .backdropImageFadeIn,
 #itemDetailPage .itemBackdrop {
   animation-duration: var(--motion) !important;
-}
-.layout-tv .dialog {
-  animation-duration: var(--motion) !important;
-  will-change: auto !important;
-}
-.layout-tv .dialogBackdrop {
-  transition-duration: var(--motion) !important;
-  will-change: auto !important;
-}
-/* Keep dimming, but avoid a full-screen filter on TV.
- * Do not target the playback OSD or the compact Next Episode panel. */
-.layout-tv .dialogContainer,
-.layout-tv .MuiDialog-root > .MuiBackdrop-root {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
 }
 
 /* Loading spinner. */
@@ -231,43 +215,41 @@ form button {
     .show-focus[tabindex],
     [role="button"].show-focus
   ):is(:hover, :focus):not(:disabled):not(
-    :is(
-      [aria-disabled="true"],
-      .Mui-disabled,
-      input,
-      select,
-      textarea,
-      label,
-      .card,
-      .card *,
-      .cardBox *,
-      .cardText,
-      .cardText *,
-      form *,
-      .inputContainer *,
-      .selectContainer *,
-      .checkboxContainer *,
-      .mdl-radio,
-      .emby-checkbox-label,
-      .MuiFormControl-root *,
-      .MuiFormGroup-root *,
-      .MuiFormControlLabel-root *,
-      .MuiInputBase-root *,
-      .listItem,
-      .listItem *,
-      .MuiList-root *,
-      .MuiListItem-root *,
-      .MuiListItemButton-root *,
-      .dialog *,
-      .subtitleSync *,
-      .MuiDialog-paper *,
-      .MuiPopover-paper *,
-      .MuiMenu-paper *,
-      .MuiAutocomplete-paper *,
-      .MuiPopper-root .MuiPaper-root *,
-      .MuiButton-outlined,
-      .navMenuOption:not(.show-focus)
-    )
+    [aria-disabled="true"],
+    .Mui-disabled,
+    input,
+    select,
+    textarea,
+    label,
+    .card,
+    .card *,
+    .cardBox *,
+    .cardText,
+    .cardText *,
+    form *,
+    .inputContainer *,
+    .selectContainer *,
+    .checkboxContainer *,
+    .mdl-radio,
+    .emby-checkbox-label,
+    .MuiFormControl-root *,
+    .MuiFormGroup-root *,
+    .MuiFormControlLabel-root *,
+    .MuiInputBase-root *,
+    .listItem,
+    .listItem *,
+    .MuiList-root *,
+    .MuiListItem-root *,
+    .MuiListItemButton-root *,
+    .dialog *,
+    .subtitleSync *,
+    .MuiDialog-paper *,
+    .MuiPopover-paper *,
+    .MuiMenu-paper *,
+    .MuiAutocomplete-paper *,
+    .MuiPopper-root .MuiPaper-root *,
+    .MuiButton-outlined,
+    .navMenuOption:not(.show-focus)
   ) {
   color: var(--contrast) !important;
   text-shadow:
@@ -480,12 +462,10 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
 }
 .mdl-slider-hoverthumb:is(:hover, :focus)::-webkit-slider-thumb {
   outline-color: var(--contrast);
-  background: var(--contrast) !important;
   box-shadow: none !important;
 }
 .mdl-slider-hoverthumb:is(:hover, :focus)::-moz-range-thumb {
   outline-color: var(--contrast);
-  background: var(--contrast) !important;
   box-shadow: none !important;
 }
 
@@ -554,8 +534,7 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
   max-width: 68ch;
   line-height: 1.5;
 }
-/* Tags are native comma-separated links. Keep their text but remove the
- * link boxes so classic Jellyfin's spatial focus engine skips them. */
+/* Keep tag text, remove its focusable link boxes. */
 #itemDetailPage .itemTags {
   color: var(--text);
   line-height: 1.45;
@@ -578,9 +557,7 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
   min-width: 0;
   max-width: 100%;
 }
-/* Classic TV chooses the nearest focusable rectangle, penalizing
- * horizontal distance. Give each dropdown the full content width so
- * Down from either side reaches the track controls before later cards. */
+/* Full-width TV dropdowns are closer targets for spatial navigation. */
 .layout-tv #itemDetailPage .trackSelections,
 .layout-tv #itemDetailPage .trackSelections .selectContainer {
   max-width: none;
@@ -595,8 +572,7 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
 .layout-tv #itemDetailPage .trackSelections .detailTrackSelect {
   width: 100%;
 }
-/* TV uses spatial focus. On keyboard-driven clients only reorder when
- * reading-flow preserves the visual navigation order. */
+/* Reorder only when spatial focus or reading-flow follows visual order. */
 .layout-tv #itemDetailPage .detailPagePrimaryContent > .detailSection {
   display: flex;
   flex-direction: column;
@@ -691,50 +667,47 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
   outline-color: var(--contrast) !important;
 }
 
-/* Keep browsing cards static and focusable even when Jellyfin assigns
- * show-animation. Chapter cards and playback overlays retain their styling. */
+/* Static browsing-card focus; leave chapter and playback cards alone. */
 .layout-tv
-  .card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)).show-animation
+  .card:not(.chapterCard, :where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)).show-animation
   > .cardBox {
   transition: none !important;
   will-change: auto !important;
 }
 .layout-tv
-  .card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)).show-animation:focus
+  .card:not(.chapterCard, :where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)).show-animation:focus
   > .cardBox {
   transform: none !important;
 }
 .layout-tv
-  .card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *))
+  .card:not(.chapterCard, :where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *))
   .cardScalable
   .cardContent {
   contain: strict !important;
 }
-.card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)) .cardOverlayContainer,
-.card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *))
-  .cardOverlayButton-hover {
+.card:not(.chapterCard, :where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *))
+  :is(.cardOverlayContainer, .cardOverlayButton-hover) {
   transition: opacity var(--motion) ease-out !important;
 }
-.card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)) .cardContent-shadow,
-.card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)) .visualCardBox {
+.card:not(.chapterCard, :where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *))
+  :is(.cardContent-shadow, .visualCardBox) {
   box-shadow: none !important;
 }
 
-/* Keep the existing outer spacing, align plain captions with the artwork,
- * and leave logo-bearing/visual footers and seen-card opacity untouched. */
-.card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *))
+/* Align plain captions without changing logo/visual footers. */
+.card:not(.chapterCard, :where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *))
   .cardBox:not(.visualCardBox)
   > .cardFooter:not(.cardFooter-withlogo) {
   padding: 0 var(--offset) var(--offset) !important;
 }
-.card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *))
+.card:not(.chapterCard, :where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *))
   .cardBox:not(.visualCardBox)
   > .cardFooter:not(.cardFooter-withlogo)
   .cardText {
   padding: 0 !important;
   line-height: 1.35;
 }
-.card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *))
+.card:not(.chapterCard, :where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *))
   .cardBox:not(.visualCardBox)
   > .cardFooter:not(.cardFooter-withlogo)
   .cardText
@@ -742,25 +715,24 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
   margin-top: calc(var(--offset) / 2);
 }
 
-/* Outline the artwork on ordinary cards, or the whole visual-card panel.
- * The selected outline must not depend on the animation class. */
-.card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)) .cardBox.visualCardBox {
+/* Outline the artwork or the entire visual-card panel. */
+.card:not(.chapterCard, :where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)) .cardBox.visualCardBox {
   border: 0 !important;
   border-radius: var(--radius) !important;
   outline-offset: var(--offset) !important;
   outline: var(--offset) solid transparent !important;
 }
-.card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)):is(
+.card:not(.chapterCard, :where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)):is(
     :focus,
     :focus-within
   )
   :is(.cardBox:not(.visualCardBox) .cardScalable, .cardBox.visualCardBox),
-.card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)).show-focus:hover
+.card:not(.chapterCard, :where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)).show-focus:hover
   :is(.cardBox:not(.visualCardBox) .cardScalable, .cardBox.visualCardBox) {
   outline-color: var(--contrast) !important;
 }
 @media (hover: hover) {
-  .card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)):hover
+  .card:not(.chapterCard, :where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)):hover
     :is(.cardBox:not(.visualCardBox) .cardScalable, .cardBox.visualCardBox) {
     outline-color: var(--contrast) !important;
   }
@@ -782,6 +754,23 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
 }
 .dialogContainer {
   background: transparent !important;
+}
+
+/* Preserve dialog completion events; keep the TV backdrop dim without blur. */
+.layout-tv .dialog,
+.layout-tv .dialogBackdrop {
+  will-change: auto !important;
+}
+.layout-tv .dialog {
+  animation-duration: var(--motion) !important;
+}
+.layout-tv .dialogBackdrop {
+  transition-duration: var(--motion) !important;
+}
+.layout-tv .dialogContainer,
+.layout-tv .MuiDialog-root > .MuiBackdrop-root {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
 
 /* Only full-screen overlays need blur. A single layer is cheaper than
@@ -994,11 +983,12 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
 .dialog.actionsheet-not-fullscreen {
   border: var(--border) solid var(--modal-edge) !important;
   background: var(--background) !important;
-  border-radius: var(--radius) !important;
+  border-radius: calc(var(--radius) + var(--offset) + var(--border)) !important;
   box-shadow: 0 0.75em 2em rgba(0, 0, 0, 0.35) !important;
 }
 .actionsheet-not-fullscreen .actionSheetContent {
   border: 0 !important;
+  border-radius: calc(var(--radius) + var(--offset)) !important;
   box-shadow: none !important;
 }
 .actionSheetContent {
@@ -1033,7 +1023,14 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
   margin: 0 !important;
   overflow-y: auto !important;
 }
+/* Preserve the top gutter below a title/description while the list scrolls.
+ * The panel's existing padding already covers titleless menus. */
+.actionSheetTitle + .actionSheetScroller,
+.actionSheetText + .actionSheetScroller {
+  margin-top: var(--offset) !important;
+}
 .actionsheet-fullscreen .actionSheetContent {
+  border-radius: calc(var(--radius) + var(--offset) + var(--border)) !important;
   flex: 0 1 auto !important;
   align-self: center !important;
   width: 70% !important;
@@ -1056,11 +1053,19 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
 .dialog .actionSheetMenuItem {
   min-height: 2.65em !important;
 }
-.dialog .actionSheetMenuItem,
 .dialog .listItem {
   border-radius: var(--radius) !important;
 }
-/* The interactive row owns its hover/focus surface, not its glyphs. */
+/* Keep the visible row radius intact; the action-sheet and popover
+ * panels add the padding and border to form concentric corners. */
+.dialog.actionSheet .listItem,
+.MuiDialog-paper .MuiMenuItem-root,
+.MuiDialog-paper .MuiListItemButton-root,
+.MuiPopover-paper .MuiMenuItem-root,
+.MuiPopover-paper .MuiListItemButton-root {
+  border-radius: var(--radius) !important;
+}
+/* The interactive row owns its outline, not its glyphs. */
 .dialog .listItemIcon,
 .MuiDialog-paper .MuiListItemIcon-root,
 .MuiPopover-paper .MuiListItemIcon-root {
@@ -1088,47 +1093,71 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
   padding: var(--spacing) !important;
   border: 0 !important;
 }
+.MuiPopover-paper {
+  border-radius: calc(var(--radius) + var(--offset) + var(--border)) !important;
+}
 .MuiPopover-paper .MuiList-root {
   background: transparent !important;
   border: 0 !important;
   padding: var(--offset) !important;
 }
+.MuiPopover-paper > .MuiMenuItem-root,
+.MuiPopover-paper > .MuiListItemButton-root {
+  /* Direct rows have no list padding between them and the panel border. */
+  border-radius: calc(var(--radius) + var(--offset)) !important;
+}
 .MuiPopover-paper .MuiMenuItem-root {
   min-height: 2.65em;
-  border-radius: var(--radius) !important;
   color: var(--text) !important;
 }
 
-/* Visible focus for a remote, keyboard or mouse. Avoid dependence on
- * :is(), :has() or :focus-visible for essential legacy focus styling. */
-.dialog.formDialog button:focus,
-.dialog.formDialog button:hover,
-.dialog.promptDialog button:focus,
-.dialog.promptDialog button:hover,
-.dialog.actionSheet button:focus,
-.dialog.actionSheet button:hover,
-.MuiDialog-paper button:focus,
-.MuiDialog-paper button.Mui-focusVisible,
-.MuiPopover-paper .MuiMenuItem-root:focus,
-.MuiPopover-paper .MuiMenuItem-root:hover,
-.MuiPopover-paper .MuiMenuItem-root.Mui-focusVisible {
+/* Rows keep the panel's surface in every state. The outline alone marks
+ * interaction; a selected MUI value keeps a quieter persistent outline. */
+.dialog .listItem.listItem-button,
+.dialog .listItem.listItem-button:hover,
+.dialog .listItem.listItem-button:focus,
+.dialog .listItem.listItem-button:active,
+.MuiDialog-paper .MuiMenuItem-root,
+.MuiDialog-paper .MuiListItemButton-root,
+.MuiPopover-paper .MuiMenuItem-root,
+.MuiPopover-paper .MuiListItemButton-root {
+  background: transparent !important;
+}
+:is(.MuiDialog-paper, .MuiPopover-paper) :is(.MuiMenuItem-root, .MuiListItemButton-root):is(.Mui-selected, [aria-selected="true"]):not(.Mui-disabled):not([aria-disabled="true"]) {
+  outline: var(--border) solid var(--focus) !important;
+  outline-offset: calc(-1 * var(--border)) !important;
+}
+
+/* Visible focus for a remote, keyboard or mouse. Keep the essential
+ * classic selectors separate from modern MUI's state selectors. */
+.dialog.formDialog button:not(:disabled):focus,
+.dialog.formDialog button:not(:disabled):hover,
+.dialog.formDialog button:not(:disabled):active,
+.dialog.promptDialog button:not(:disabled):focus,
+.dialog.promptDialog button:not(:disabled):hover,
+.dialog.promptDialog button:not(:disabled):active,
+.dialog.actionSheet button:not(:disabled):focus,
+.dialog.actionSheet button:not(:disabled):hover,
+.dialog.actionSheet button:not(:disabled):active,
+.dialog .listItem.listItem-button:not(:disabled):not([aria-disabled="true"]):focus,
+.dialog .listItem.listItem-button:not(:disabled):not([aria-disabled="true"]):hover,
+.dialog .listItem.listItem-button:not(:disabled):not([aria-disabled="true"]):active {
   outline: calc(1.5 * var(--border)) solid var(--contrast) !important;
   outline-offset: calc(-1.5 * var(--border)) !important;
   text-shadow: none !important;
 }
-/* Target actual clickable rows, including classic options inside forms.
- * The extra list class also overrides the global transparent button hover. */
-.dialog .listItem.listItem-button:focus,
-.dialog .listItem.listItem-button:hover,
-.MuiPopover-paper .MuiMenuItem-root:focus,
-.MuiPopover-paper .MuiMenuItem-root:hover,
-.MuiPopover-paper .MuiMenuItem-root.Mui-focusVisible {
-  background: var(--modal-hover) !important;
+.MuiDialog-paper button:not(:disabled):is(:focus, :hover, :active, .Mui-focusVisible),
+:is(.MuiDialog-paper, .MuiPopover-paper) :is(.MuiMenuItem-root, .MuiListItemButton-root):not(.Mui-disabled):not([aria-disabled="true"]):is(:focus, :hover, :active, .Mui-focusVisible) {
+  outline: calc(1.5 * var(--border)) solid var(--contrast) !important;
+  outline-offset: calc(-1.5 * var(--border)) !important;
+  text-shadow: none !important;
 }
 .formDialog .formDialogFooter button.button-submit:focus,
 .formDialog .formDialogFooter button.button-submit:hover,
+.formDialog .formDialogFooter button.button-submit:active,
 .MuiDialog-paper .MuiDialogActions-root button.MuiButton-containedPrimary:focus,
-.MuiDialog-paper .MuiDialogActions-root button.MuiButton-containedPrimary:hover {
+.MuiDialog-paper .MuiDialogActions-root button.MuiButton-containedPrimary:hover,
+.MuiDialog-paper .MuiDialogActions-root button.MuiButton-containedPrimary:active {
   background: var(--contrast) !important;
   color: var(--background) !important;
   outline-color: var(--glow) !important;
