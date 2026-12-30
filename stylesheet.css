@@ -804,12 +804,14 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
 .dialog .listItem {
   border-radius: var(--radius) !important;
 }
-/* The menu row sits one panel border and one padding inset inside the
- * outer curve. Keep the corner concentric even if theme tokens change. */
+/* Match the visible inset selection to the panel's rounding.
+ * Subtracting the entire padding makes the inner outline too square. */
 .dialog.actionSheet .listItem,
-.MuiPopover-paper .MuiList-root .MuiMenuItem-root,
-.MuiPopover-paper .MuiList-root .MuiListItemButton-root {
-  border-radius: max(0px, calc(var(--radius) - var(--border) - var(--offset))) !important;
+.MuiDialog-paper .MuiMenuItem-root,
+.MuiDialog-paper .MuiListItemButton-root,
+.MuiPopover-paper .MuiMenuItem-root,
+.MuiPopover-paper .MuiListItemButton-root {
+  border-radius: var(--radius) !important;
 }
 /* The interactive row owns its outline, not its glyphs. */
 .dialog .listItemIcon,
@@ -846,7 +848,6 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
 }
 .MuiPopover-paper .MuiMenuItem-root {
   min-height: 2.65em;
-  border-radius: max(0px, calc(var(--radius) - var(--border))) !important;
   color: var(--text) !important;
 }
 
