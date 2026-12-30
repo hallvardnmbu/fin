@@ -888,6 +888,16 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
 .upNextContainer {
   max-width: 92vw !important;
 }
+/* Frost only the visible playback panel; retain the opaque popup on
+ * browsers without backdrop filtering. Do not change its hide transition. */
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .upNextContainer.upNextDialog {
+    background: rgba(0, 0, 0, 0.82) !important;
+    background: color-mix(in srgb, var(--popup) 82%, transparent) !important;
+    -webkit-backdrop-filter: blur(var(--radius));
+    backdrop-filter: blur(var(--radius));
+  }
+}
 .upNextContainer.upNextDialog h2 {
   display: flex !important;
   flex-direction: column !important;
