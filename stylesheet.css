@@ -738,12 +738,12 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
 .dialog.actionsheet-not-fullscreen {
   border: var(--border) solid var(--modal-edge) !important;
   background: var(--background) !important;
-  border-radius: var(--radius) !important;
+  border-radius: calc(var(--radius) + var(--offset) + var(--border)) !important;
   box-shadow: 0 0.75em 2em rgba(0, 0, 0, 0.35) !important;
 }
 .actionsheet-not-fullscreen .actionSheetContent {
   border: 0 !important;
-  border-radius: max(0px, calc(var(--radius) - var(--border))) !important;
+  border-radius: calc(var(--radius) + var(--offset)) !important;
   box-shadow: none !important;
 }
 .actionSheetContent {
@@ -785,6 +785,7 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
   margin-top: var(--offset) !important;
 }
 .actionsheet-fullscreen .actionSheetContent {
+  border-radius: calc(var(--radius) + var(--offset) + var(--border)) !important;
   flex: 0 1 auto !important;
   align-self: center !important;
   width: 70% !important;
@@ -810,8 +811,8 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
 .dialog .listItem {
   border-radius: var(--radius) !important;
 }
-/* Match the visible inset selection to the panel's rounding.
- * Subtracting the entire padding makes the inner outline too square. */
+/* Keep the visible row radius intact; the action-sheet and popover
+ * panels add the padding and border to form concentric corners. */
 .dialog.actionSheet .listItem,
 .MuiDialog-paper .MuiMenuItem-root,
 .MuiDialog-paper .MuiListItemButton-root,
@@ -847,10 +848,18 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
   padding: var(--spacing) !important;
   border: 0 !important;
 }
+.MuiPopover-paper {
+  border-radius: calc(var(--radius) + var(--offset) + var(--border)) !important;
+}
 .MuiPopover-paper .MuiList-root {
   background: transparent !important;
   border: 0 !important;
   padding: var(--offset) !important;
+}
+.MuiPopover-paper > .MuiMenuItem-root,
+.MuiPopover-paper > .MuiListItemButton-root {
+  /* Direct rows have no list padding between them and the panel border. */
+  border-radius: calc(var(--radius) + var(--offset)) !important;
 }
 .MuiPopover-paper .MuiMenuItem-root {
   min-height: 2.65em;
