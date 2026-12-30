@@ -415,12 +415,10 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
 }
 .mdl-slider-hoverthumb:is(:hover, :focus)::-webkit-slider-thumb {
   outline-color: var(--contrast);
-  background: var(--contrast) !important;
   box-shadow: none !important;
 }
 .mdl-slider-hoverthumb:is(:hover, :focus)::-moz-range-thumb {
   outline-color: var(--contrast);
-  background: var(--contrast) !important;
   box-shadow: none !important;
 }
 
