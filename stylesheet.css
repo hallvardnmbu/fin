@@ -222,15 +222,53 @@ form button {
 
 /* Standalone buttons and selectable text need a distinct hover/focus cue.
  * Keep the stronger glow only where there is no separate row, card or form highlight. */
-:is(button, .emby-button, .button-link, a[href], .textActionButton, .show-focus[tabindex], [role="button"].show-focus):is(:hover, :focus):not(:disabled):not(:is(
-  [aria-disabled="true"], .Mui-disabled, input, select, textarea, label,
-  .card, .card *, .cardBox *, .cardText, .cardText *,
-  form *, .inputContainer *, .selectContainer *, .checkboxContainer *,
-  .mdl-radio, .emby-checkbox-label, .MuiFormControl-root *, .MuiFormGroup-root *, .MuiFormControlLabel-root *, .MuiInputBase-root *,
-  .listItem, .listItem *, .MuiList-root *, .MuiListItem-root *, .MuiListItemButton-root *,
-  .dialog *, .subtitleSync *, .MuiDialog-paper *, .MuiPopover-paper *, .MuiMenu-paper *, .MuiAutocomplete-paper *, .MuiPopper-root .MuiPaper-root *,
-  .MuiButton-outlined, .navMenuOption:not(.show-focus)
-)) {
+:is(
+    button,
+    .emby-button,
+    .button-link,
+    a[href],
+    .textActionButton,
+    .show-focus[tabindex],
+    [role="button"].show-focus
+  ):is(:hover, :focus):not(:disabled):not(
+    :is(
+      [aria-disabled="true"],
+      .Mui-disabled,
+      input,
+      select,
+      textarea,
+      label,
+      .card,
+      .card *,
+      .cardBox *,
+      .cardText,
+      .cardText *,
+      form *,
+      .inputContainer *,
+      .selectContainer *,
+      .checkboxContainer *,
+      .mdl-radio,
+      .emby-checkbox-label,
+      .MuiFormControl-root *,
+      .MuiFormGroup-root *,
+      .MuiFormControlLabel-root *,
+      .MuiInputBase-root *,
+      .listItem,
+      .listItem *,
+      .MuiList-root *,
+      .MuiListItem-root *,
+      .MuiListItemButton-root *,
+      .dialog *,
+      .subtitleSync *,
+      .MuiDialog-paper *,
+      .MuiPopover-paper *,
+      .MuiMenu-paper *,
+      .MuiAutocomplete-paper *,
+      .MuiPopper-root .MuiPaper-root *,
+      .MuiButton-outlined,
+      .navMenuOption:not(.show-focus)
+    )
+  ) {
   color: var(--contrast) !important;
   text-shadow:
     0 0 var(--radius) var(--contrast),
@@ -578,9 +616,15 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
     flex-direction: column;
     reading-flow: flex-visual;
   }
-  #itemDetailPage .detailPagePrimaryContent > .detailSection > .recordingFields { order: -3; }
-  #itemDetailPage .detailPagePrimaryContent > .detailSection > .detailSectionContent { order: -2; }
-  #itemDetailPage .detailPagePrimaryContent > .detailSection > .trackSelections { order: -1; }
+  #itemDetailPage .detailPagePrimaryContent > .detailSection > .recordingFields {
+    order: -3;
+  }
+  #itemDetailPage .detailPagePrimaryContent > .detailSection > .detailSectionContent {
+    order: -2;
+  }
+  #itemDetailPage .detailPagePrimaryContent > .detailSection > .trackSelections {
+    order: -1;
+  }
 }
 
 /* ==========================================================================
@@ -649,18 +693,26 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
 
 /* Keep browsing cards static and focusable even when Jellyfin assigns
  * show-animation. Chapter cards and playback overlays retain their styling. */
-.layout-tv .card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)).show-animation > .cardBox {
+.layout-tv
+  .card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)).show-animation
+  > .cardBox {
   transition: none !important;
   will-change: auto !important;
 }
-.layout-tv .card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)).show-animation:focus > .cardBox {
+.layout-tv
+  .card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)).show-animation:focus
+  > .cardBox {
   transform: none !important;
 }
-.layout-tv .card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)) .cardScalable .cardContent {
+.layout-tv
+  .card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *))
+  .cardScalable
+  .cardContent {
   contain: strict !important;
 }
 .card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)) .cardOverlayContainer,
-.card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)) .cardOverlayButton-hover {
+.card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *))
+  .cardOverlayButton-hover {
   transition: opacity var(--motion) ease-out !important;
 }
 .card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)) .cardContent-shadow,
@@ -670,14 +722,23 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
 
 /* Keep the existing outer spacing, align plain captions with the artwork,
  * and leave logo-bearing/visual footers and seen-card opacity untouched. */
-.card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)) .cardBox:not(.visualCardBox) > .cardFooter:not(.cardFooter-withlogo) {
+.card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *))
+  .cardBox:not(.visualCardBox)
+  > .cardFooter:not(.cardFooter-withlogo) {
   padding: 0 var(--offset) var(--offset) !important;
 }
-.card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)) .cardBox:not(.visualCardBox) > .cardFooter:not(.cardFooter-withlogo) .cardText {
+.card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *))
+  .cardBox:not(.visualCardBox)
+  > .cardFooter:not(.cardFooter-withlogo)
+  .cardText {
   padding: 0 !important;
   line-height: 1.35;
 }
-.card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)) .cardBox:not(.visualCardBox) > .cardFooter:not(.cardFooter-withlogo) .cardText + .cardText {
+.card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *))
+  .cardBox:not(.visualCardBox)
+  > .cardFooter:not(.cardFooter-withlogo)
+  .cardText
+  + .cardText {
   margin-top: calc(var(--offset) / 2);
 }
 
@@ -689,12 +750,18 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
   outline-offset: var(--offset) !important;
   outline: var(--offset) solid transparent !important;
 }
-.card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)):is(:focus, :focus-within) :is(.cardBox:not(.visualCardBox) .cardScalable, .cardBox.visualCardBox),
-.card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)).show-focus:hover :is(.cardBox:not(.visualCardBox) .cardScalable, .cardBox.visualCardBox) {
+.card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)):is(
+    :focus,
+    :focus-within
+  )
+  :is(.cardBox:not(.visualCardBox) .cardScalable, .cardBox.visualCardBox),
+.card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)).show-focus:hover
+  :is(.cardBox:not(.visualCardBox) .cardScalable, .cardBox.visualCardBox) {
   outline-color: var(--contrast) !important;
 }
 @media (hover: hover) {
-  .card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)):hover :is(.cardBox:not(.visualCardBox) .cardScalable, .cardBox.visualCardBox) {
+  .card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)):hover
+    :is(.cardBox:not(.visualCardBox) .cardScalable, .cardBox.visualCardBox) {
     outline-color: var(--contrast) !important;
   }
 }
@@ -1132,7 +1199,7 @@ div:has(> .btnFilter) {
 }
 
 .alphaPicker,
-.alphaPicker-fixed-right  {
+.alphaPicker-fixed-right {
   display: none !important;
 }
 .padded-right-withalphapicker {
