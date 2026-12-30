@@ -79,9 +79,10 @@ playback popups. Modals reuse the theme’s `--radius`, `--border`,
 `--spacing` and `--offset` for geometry. Panels use `--popup` and
 `--modal-edge`. Menu selections keep their background unchanged; the
 outline provides the hover, focus and active cue. A selected MUI value
-keeps a thinner outline when focus moves away. The inner menu corner
-radius is `max(0px, calc(var(--radius) - var(--border) - var(--offset)))`
-so the first and last options follow the panel's outer curve.
+keeps a thinner outline when focus moves away. Menu rows and the outer
+panel use the same `--radius` token so the inset selection corners stay
+visibly rounded. The anchored action-sheet content wrapper subtracts
+only the panel border.
 
 Classic Jellyfin Web (including the 10.11.x TV layout) uses `formDialog`
 and `actionSheet` classes; Jellyfin 12.x Modern also uses MUI Dialog,
