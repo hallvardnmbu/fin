@@ -101,3 +101,11 @@ Suggested quick check after updating the imported CSS:
   when that row is hovered or focused.
 - Modern: open an MUI confirmation and library popover; ensure normal
   (non-popup) lists are unaffected.
+
+## Motion and item details
+
+The TV layout reduces decorative motion and uses a dim, unblurred full-screen modal backdrop. Backdrop and dialog animations retain a nonzero duration so Jellyfin's animation-completion handlers still run. Desktop/mobile card overlays and artwork fades use `--motion`; reduced-motion browsers and TV use a shorter value. This does not change the player's seek bar, OSD controls, chapter cards or Next Episode dismissal transition. Jellyfin's native scroller may still request smooth scrolling in JavaScript.
+
+Browsing cards use consistent static focus outlines, preserve Jellyfin's card sizes and Fin's seen-card opacity, and align plain captions without changing logo and visual-card footers. The detail page highlights the native Play/Resume action, keeps secondary actions visible and wraps them if needed. Track selectors follow the synopsis in spatial TV navigation and browsers supporting visual reading order; older keyboard layouts retain their original order so Tab navigation remains logical.
+
+On a real TV, verify rapid directional focus across seen/unseen library cards, opening/closing a dialog, selecting a version or audio/subtitle track, and starting playback. Compare responsiveness on the actual device; desktop viewport tests do not establish GPU performance.

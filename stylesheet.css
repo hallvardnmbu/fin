@@ -4,6 +4,7 @@
   --round: 10rem;
   --offset: 0.25rem;
   --spacing: 1rem;
+  --motion: 120ms;
 
   --background: #050505;
   --popup: #0f0f0f;
@@ -60,6 +61,42 @@ body {
   -webkit-transform: none !important;
   animation: none !important;
   -webkit-animation: none !important;
+}
+
+/* Keep decorative fades short; retain animationend/transitionend for
+ * Jellyfin's backdrop cleanup and dialog focus lifecycle. */
+.layout-tv {
+  --motion: 1ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion: 1ms;
+  }
+  .dialog {
+    animation-duration: 1ms !important;
+  }
+  .dialogBackdrop {
+    transition-duration: 1ms !important;
+  }
+}
+.backdropImageFadeIn,
+#itemDetailPage .itemBackdrop {
+  animation-duration: var(--motion) !important;
+}
+.layout-tv .dialog {
+  animation-duration: var(--motion) !important;
+  will-change: auto !important;
+}
+.layout-tv .dialogBackdrop {
+  transition-duration: var(--motion) !important;
+  will-change: auto !important;
+}
+/* Keep dimming, but avoid a full-screen filter on TV.
+ * Do not target the playback OSD or the compact Next Episode panel. */
+.layout-tv .dialogContainer,
+.layout-tv .MuiDialog-root > .MuiBackdrop-root {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
 
 /* Loading spinner. */
@@ -448,6 +485,108 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
 }
 
 /* ==========================================================================
+   Item details
+   ========================================================================== */
+
+#itemDetailPage .nameContainer .itemName,
+#itemDetailPage .nameContainer h1.parentName {
+  color: var(--contrast) !important;
+}
+#itemDetailPage .mainDetailButtons {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+  gap: var(--offset);
+  margin-top: var(--radius) !important;
+  margin-bottom: var(--radius) !important;
+}
+#itemDetailPage .mainDetailButtons > .detailButton {
+  flex: 0 0 auto;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding: var(--offset) var(--radius) !important;
+  margin: 0 !important;
+  border-radius: var(--radius) !important;
+}
+/* Let the native poster-offset layout wrap rather than crowd the title. */
+.layout-desktop #itemDetailPage .detailRibbon {
+  min-height: 7.2em;
+  height: auto;
+  flex-wrap: wrap;
+}
+.layout-desktop #itemDetailPage .infoWrapper {
+  flex: 1 1 12rem;
+}
+.layout-desktop #itemDetailPage .mainDetailButtons {
+  flex: 0 1 auto;
+}
+#itemDetailPage .mainDetailButtons > .btnPlay {
+  flex-direction: row;
+  padding: var(--offset) var(--spacing) !important;
+  background: var(--contrast) !important;
+  color: var(--background) !important;
+  font-weight: 600;
+  text-shadow: none !important;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+#itemDetailPage .mainDetailButtons > .btnPlay .detailButton-icon {
+  color: inherit !important;
+  text-shadow: none !important;
+}
+#itemDetailPage .mainDetailButtons > .btnPlay::after {
+  content: attr(title);
+  margin-inline-start: var(--radius);
+  min-width: 0;
+}
+#itemDetailPage .mainDetailButtons > .btnPlay:not(:disabled):hover,
+#itemDetailPage .mainDetailButtons > .btnPlay:not(:disabled):focus {
+  outline: var(--border) solid var(--contrast) !important;
+  outline-offset: var(--offset);
+}
+#itemDetailPage .detailSectionContent .overview {
+  max-width: 68ch;
+  line-height: 1.5;
+}
+#itemDetailPage .trackSelections {
+  margin: var(--spacing) 0;
+  padding-top: var(--radius);
+  border-top: var(--border) solid var(--modal-edge);
+}
+#itemDetailPage .trackSelections .selectContainer,
+#itemDetailPage .trackSelections .detailTrackSelect {
+  min-width: 0;
+  max-width: 100%;
+}
+/* TV uses spatial focus. On keyboard-driven clients only reorder when
+ * reading-flow preserves the visual navigation order. */
+.layout-tv #itemDetailPage .detailPagePrimaryContent > .detailSection {
+  display: flex;
+  flex-direction: column;
+}
+.layout-tv #itemDetailPage .detailPagePrimaryContent > .detailSection > .recordingFields {
+  order: -3;
+}
+.layout-tv #itemDetailPage .detailPagePrimaryContent > .detailSection > .detailSectionContent {
+  order: -2;
+}
+.layout-tv #itemDetailPage .detailPagePrimaryContent > .detailSection > .trackSelections {
+  order: -1;
+}
+@supports (reading-flow: flex-visual) {
+  #itemDetailPage .detailPagePrimaryContent > .detailSection {
+    display: flex;
+    flex-direction: column;
+    reading-flow: flex-visual;
+  }
+  #itemDetailPage .detailPagePrimaryContent > .detailSection > .recordingFields { order: -3; }
+  #itemDetailPage .detailPagePrimaryContent > .detailSection > .detailSectionContent { order: -2; }
+  #itemDetailPage .detailPagePrimaryContent > .detailSection > .trackSelections { order: -1; }
+}
+
+/* ==========================================================================
    Cards
    ========================================================================== */
 
@@ -509,6 +648,58 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
 .card.show-focus:not(.show-animation):hover .cardBox:not(.visualCardBox) .cardScalable {
   /* Show the outline on focus. */
   outline-color: var(--contrast) !important;
+}
+
+/* Keep browsing cards static and focusable even when Jellyfin assigns
+ * show-animation. Chapter cards and playback overlays retain their styling. */
+.layout-tv .card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)).show-animation > .cardBox {
+  transition: none !important;
+  will-change: auto !important;
+}
+.layout-tv .card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)).show-animation:focus > .cardBox {
+  transform: none !important;
+}
+.layout-tv .card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)) .cardScalable .cardContent {
+  contain: strict !important;
+}
+.card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)) .cardOverlayContainer,
+.card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)) .cardOverlayButton-hover {
+  transition: opacity var(--motion) ease-out !important;
+}
+.card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)) .cardContent-shadow,
+.card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)) .visualCardBox {
+  box-shadow: none !important;
+}
+
+/* Keep the existing outer spacing, align plain captions with the artwork,
+ * and leave logo-bearing/visual footers and seen-card opacity untouched. */
+.card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)) .cardBox:not(.visualCardBox) > .cardFooter:not(.cardFooter-withlogo) {
+  padding: 0 var(--offset) var(--offset) !important;
+}
+.card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)) .cardBox:not(.visualCardBox) > .cardFooter:not(.cardFooter-withlogo) .cardText {
+  padding: 0 !important;
+  line-height: 1.35;
+}
+.card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)) .cardBox:not(.visualCardBox) > .cardFooter:not(.cardFooter-withlogo) .cardText + .cardText {
+  margin-top: calc(var(--offset) / 2);
+}
+
+/* Outline the artwork on ordinary cards, or the whole visual-card panel.
+ * The selected outline must not depend on the animation class. */
+.card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)) .cardBox.visualCardBox {
+  border: 0 !important;
+  border-radius: var(--radius) !important;
+  outline-offset: var(--offset) !important;
+  outline: var(--offset) solid transparent !important;
+}
+.card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)):is(:focus, :focus-within) :is(.cardBox:not(.visualCardBox) .cardScalable, .cardBox.visualCardBox),
+.card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)).show-focus:hover :is(.cardBox:not(.visualCardBox) .cardScalable, .cardBox.visualCardBox) {
+  outline-color: var(--contrast) !important;
+}
+@media (hover: hover) {
+  .card:not(.chapterCard):not(:where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)):hover :is(.cardBox:not(.visualCardBox) .cardScalable, .cardBox.visualCardBox) {
+    outline-color: var(--contrast) !important;
+  }
 }
 
 /* ==========================================================================
