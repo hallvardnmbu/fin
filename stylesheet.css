@@ -4,7 +4,7 @@
   --round: 10rem;
   --offset: 0.25rem;
   --spacing: 1rem;
-  --motion: 120ms;
+  --motion: 90ms;
 
   --background: #050505;
   --popup: #0f0f0f;
@@ -67,17 +67,6 @@ body {
  * Jellyfin's backdrop cleanup and dialog focus lifecycle. */
 .layout-tv {
   --motion: 1ms;
-}
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    --motion: 1ms;
-  }
-  .dialog {
-    animation-duration: 1ms !important;
-  }
-  .dialogBackdrop {
-    transition-duration: 1ms !important;
-  }
 }
 .backdropImageFadeIn,
 #itemDetailPage .itemBackdrop {
@@ -324,11 +313,12 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
   width: 100% !important;
   height: 100% !important;
 }
-.emby-checkbox-label:hover .emby-checkbox:not(:disabled) ~ .checkboxOutline,
-.emby-checkbox:focus ~ .checkboxOutline {
-  outline: var(--border) solid var(--contrast);
-  outline-offset: var(--offset);
-  box-shadow: none !important;
+.emby-checkbox:is(:hover, :focus) ~ .checkboxOutline,
+.emby-checkbox:is(:hover, :focus) ~ .checkboxOutline .checkboxIcon-checked {
+  box-shadow:
+    0 0 var(--radius) var(--focus),
+    0 0 var(--radius) var(--glow),
+    0 0 var(--spacing) var(--glow);
 }
 
 /* Radio. */
@@ -524,7 +514,6 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
 }
 #itemDetailPage .mainDetailButtons > .btnPlay {
   flex-direction: row;
-  padding: var(--offset) var(--spacing) !important;
   background: var(--contrast) !important;
   color: var(--background) !important;
   font-weight: 600;
@@ -538,17 +527,31 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
 }
 #itemDetailPage .mainDetailButtons > .btnPlay::after {
   content: attr(title);
-  margin-inline-start: var(--radius);
+  margin-inline-start: var(--offset);
+  font-size: 0.9em;
   min-width: 0;
 }
 #itemDetailPage .mainDetailButtons > .btnPlay:not(:disabled):hover,
 #itemDetailPage .mainDetailButtons > .btnPlay:not(:disabled):focus {
-  outline: var(--border) solid var(--contrast) !important;
-  outline-offset: var(--offset);
+  background: var(--focus) !important;
 }
 #itemDetailPage .detailSectionContent .overview {
   max-width: 68ch;
   line-height: 1.5;
+}
+/* Tags are native comma-separated links. Keep their text but remove the
+ * link boxes so classic Jellyfin's spatial focus engine skips them. */
+#itemDetailPage .itemTags {
+  color: var(--text);
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+#itemDetailPage .itemTags a {
+  display: contents !important;
+  pointer-events: none;
+  color: inherit !important;
+  text-decoration: none !important;
+  text-shadow: none !important;
 }
 #itemDetailPage .trackSelections {
   margin: var(--spacing) 0;
@@ -559,6 +562,23 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
 #itemDetailPage .trackSelections .detailTrackSelect {
   min-width: 0;
   max-width: 100%;
+}
+/* Classic TV chooses the nearest focusable rectangle, penalizing
+ * horizontal distance. Give each dropdown the full content width so
+ * Down from either side reaches the track controls before later cards. */
+.layout-tv #itemDetailPage .trackSelections,
+.layout-tv #itemDetailPage .trackSelections .selectContainer {
+  max-width: none;
+}
+.layout-tv #itemDetailPage .trackSelections .selectContainer {
+  flex-direction: column;
+}
+.layout-tv #itemDetailPage .trackSelections .selectLabel {
+  flex-basis: auto;
+  margin: 0 0 var(--offset) !important;
+}
+.layout-tv #itemDetailPage .trackSelections .detailTrackSelect {
+  width: 100%;
 }
 /* TV uses spatial focus. On keyboard-driven clients only reorder when
  * reading-flow preserves the visual navigation order. */
