@@ -722,10 +722,7 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
   outline-offset: var(--offset) !important;
   outline: var(--offset) solid transparent !important;
 }
-.card:not(.chapterCard, :where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)):is(
-    :focus,
-    :focus-within
-  )
+.card:not(.chapterCard, :where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)):is(:focus, :focus-within)
   :is(.cardBox:not(.visualCardBox) .cardScalable, .cardBox.visualCardBox),
 .card:not(.chapterCard, :where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)).show-focus:hover
   :is(.cardBox:not(.visualCardBox) .cardScalable, .cardBox.visualCardBox) {
@@ -1123,7 +1120,10 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
 .MuiPopover-paper .MuiListItemButton-root {
   background: transparent !important;
 }
-:is(.MuiDialog-paper, .MuiPopover-paper) :is(.MuiMenuItem-root, .MuiListItemButton-root):is(.Mui-selected, [aria-selected="true"]):not(.Mui-disabled):not([aria-disabled="true"]) {
+:is(.MuiDialog-paper, .MuiPopover-paper)
+  :is(.MuiMenuItem-root, .MuiListItemButton-root):is(.Mui-selected, [aria-selected="true"]):not(.Mui-disabled):not(
+    [aria-disabled="true"]
+  ) {
   outline: var(--border) solid var(--focus) !important;
   outline-offset: calc(-1 * var(--border)) !important;
 }
@@ -1147,7 +1147,13 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
   text-shadow: none !important;
 }
 .MuiDialog-paper button:not(:disabled):is(:focus, :hover, :active, .Mui-focusVisible),
-:is(.MuiDialog-paper, .MuiPopover-paper) :is(.MuiMenuItem-root, .MuiListItemButton-root):not(.Mui-disabled):not([aria-disabled="true"]):is(:focus, :hover, :active, .Mui-focusVisible) {
+:is(.MuiDialog-paper, .MuiPopover-paper)
+  :is(.MuiMenuItem-root, .MuiListItemButton-root):not(.Mui-disabled):not([aria-disabled="true"]):is(
+    :focus,
+    :hover,
+    :active,
+    .Mui-focusVisible
+  ) {
   outline: calc(1.5 * var(--border)) solid var(--contrast) !important;
   outline-offset: calc(-1.5 * var(--border)) !important;
   text-shadow: none !important;
