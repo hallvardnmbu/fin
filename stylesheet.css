@@ -4,6 +4,7 @@
   --round: 10rem;
   --offset: 0.25rem;
   --spacing: 1rem;
+  --motion: 90ms;
 
   --background: #050505;
   --popup: #0f0f0f;
@@ -23,6 +24,10 @@
   --jf-palette-text-secondary: var(--text);
   --jf-palette-background-default: var(--background);
   --jf-palette-background-paper: var(--popup);
+}
+
+.layout-tv {
+  --motion: 1ms;
 }
 
 @font-face {
@@ -59,6 +64,12 @@ body {
   -webkit-transform: none !important;
   animation: none !important;
   -webkit-animation: none !important;
+}
+
+/* Shorten fades without removing Jellyfin's animationend events. */
+.backdropImageFadeIn,
+#itemDetailPage .itemBackdrop {
+  animation-duration: var(--motion) !important;
 }
 
 /* Loading spinner. */
@@ -195,15 +206,51 @@ form button {
 
 /* Standalone buttons and selectable text need a distinct hover/focus cue.
  * Keep the stronger glow only where there is no separate row, card or form highlight. */
-:is(button, .emby-button, .button-link, a[href], .textActionButton, .show-focus[tabindex], [role="button"].show-focus):is(:hover, :focus):not(:disabled):not(:is(
-  [aria-disabled="true"], .Mui-disabled, input, select, textarea, label,
-  .card, .card *, .cardBox *, .cardText, .cardText *,
-  form *, .inputContainer *, .selectContainer *, .checkboxContainer *,
-  .mdl-radio, .emby-checkbox-label, .MuiFormControl-root *, .MuiFormGroup-root *, .MuiFormControlLabel-root *, .MuiInputBase-root *,
-  .listItem, .listItem *, .MuiList-root *, .MuiListItem-root *, .MuiListItemButton-root *,
-  .dialog *, .subtitleSync *, .MuiDialog-paper *, .MuiPopover-paper *, .MuiMenu-paper *, .MuiAutocomplete-paper *, .MuiPopper-root .MuiPaper-root *,
-  .MuiButton-outlined, .navMenuOption:not(.show-focus)
-)) {
+:is(
+    button,
+    .emby-button,
+    .button-link,
+    a[href],
+    .textActionButton,
+    .show-focus[tabindex],
+    [role="button"].show-focus
+  ):is(:hover, :focus):not(:disabled):not(
+    [aria-disabled="true"],
+    .Mui-disabled,
+    input,
+    select,
+    textarea,
+    label,
+    .card,
+    .card *,
+    .cardBox *,
+    .cardText,
+    .cardText *,
+    form *,
+    .inputContainer *,
+    .selectContainer *,
+    .checkboxContainer *,
+    .mdl-radio,
+    .emby-checkbox-label,
+    .MuiFormControl-root *,
+    .MuiFormGroup-root *,
+    .MuiFormControlLabel-root *,
+    .MuiInputBase-root *,
+    .listItem,
+    .listItem *,
+    .MuiList-root *,
+    .MuiListItem-root *,
+    .MuiListItemButton-root *,
+    .dialog *,
+    .subtitleSync *,
+    .MuiDialog-paper *,
+    .MuiPopover-paper *,
+    .MuiMenu-paper *,
+    .MuiAutocomplete-paper *,
+    .MuiPopper-root .MuiPaper-root *,
+    .MuiButton-outlined,
+    .navMenuOption:not(.show-focus)
+  ) {
   color: var(--contrast) !important;
   text-shadow:
     0 0 var(--radius) var(--contrast),
@@ -286,11 +333,12 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
   width: 100% !important;
   height: 100% !important;
 }
-.emby-checkbox-label:hover .emby-checkbox:not(:disabled) ~ .checkboxOutline,
-.emby-checkbox:focus ~ .checkboxOutline {
-  outline: var(--border) solid var(--contrast);
-  outline-offset: var(--offset);
-  box-shadow: none !important;
+.emby-checkbox:is(:hover, :focus) ~ .checkboxOutline,
+.emby-checkbox:is(:hover, :focus) ~ .checkboxOutline .checkboxIcon-checked {
+  box-shadow:
+    0 0 var(--radius) var(--focus),
+    0 0 var(--radius) var(--glow),
+    0 0 var(--spacing) var(--glow);
 }
 
 /* Radio. */
@@ -445,6 +493,117 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
 }
 
 /* ==========================================================================
+   Item details
+   ========================================================================== */
+
+#itemDetailPage .nameContainer .itemName,
+#itemDetailPage .nameContainer h1.parentName {
+  color: var(--contrast) !important;
+}
+#itemDetailPage .mainDetailButtons {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+  gap: var(--offset);
+  margin-top: var(--radius) !important;
+  margin-bottom: var(--radius) !important;
+}
+#itemDetailPage .mainDetailButtons > .detailButton {
+  flex: 0 0 auto;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding: var(--offset) var(--radius) !important;
+  margin: 0 !important;
+  border-radius: var(--radius) !important;
+}
+/* Let the native poster-offset layout wrap rather than crowd the title. */
+.layout-desktop #itemDetailPage .detailRibbon {
+  min-height: 7.2em;
+  height: auto;
+  flex-wrap: wrap;
+}
+.layout-desktop #itemDetailPage .infoWrapper {
+  flex: 1 1 12rem;
+}
+.layout-desktop #itemDetailPage .mainDetailButtons {
+  flex: 0 1 auto;
+}
+#itemDetailPage .detailSectionContent .overview {
+  max-width: 68ch;
+  line-height: 1.5;
+}
+/* Keep tag text, remove its focusable link boxes. */
+#itemDetailPage .itemTags {
+  color: var(--text);
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+#itemDetailPage .itemTags a {
+  display: contents !important;
+  pointer-events: none;
+  color: inherit !important;
+  text-decoration: none !important;
+  text-shadow: none !important;
+}
+#itemDetailPage .trackSelections {
+  margin: var(--spacing) 0;
+  padding-top: var(--radius);
+  border-top: var(--border) solid var(--modal-edge);
+}
+#itemDetailPage .trackSelections .selectContainer,
+#itemDetailPage .trackSelections .detailTrackSelect {
+  min-width: 0;
+  max-width: 100%;
+}
+/* Full-width TV dropdowns are closer targets for spatial navigation. */
+.layout-tv #itemDetailPage .trackSelections,
+.layout-tv #itemDetailPage .trackSelections .selectContainer {
+  max-width: none;
+}
+.layout-tv #itemDetailPage .trackSelections .selectContainer {
+  flex-direction: column;
+}
+.layout-tv #itemDetailPage .trackSelections .selectLabel {
+  flex-basis: auto;
+  margin: 0 0 var(--offset) !important;
+}
+.layout-tv #itemDetailPage .trackSelections .detailTrackSelect {
+  width: 100%;
+}
+/* Reorder only when spatial focus or reading-flow follows visual order. */
+.layout-tv #itemDetailPage .detailPagePrimaryContent > .detailSection {
+  display: flex;
+  flex-direction: column;
+}
+.layout-tv #itemDetailPage .detailPagePrimaryContent > .detailSection > .recordingFields {
+  order: -3;
+}
+.layout-tv #itemDetailPage .detailPagePrimaryContent > .detailSection > .detailSectionContent {
+  order: -2;
+}
+.layout-tv #itemDetailPage .detailPagePrimaryContent > .detailSection > .trackSelections {
+  order: -1;
+}
+@supports (reading-flow: flex-visual) {
+  #itemDetailPage .detailPagePrimaryContent > .detailSection {
+    display: flex;
+    flex-direction: column;
+    reading-flow: flex-visual;
+  }
+  #itemDetailPage .detailPagePrimaryContent > .detailSection > .recordingFields {
+    order: -3;
+  }
+  #itemDetailPage .detailPagePrimaryContent > .detailSection > .detailSectionContent {
+    order: -2;
+  }
+  #itemDetailPage .detailPagePrimaryContent > .detailSection > .trackSelections {
+    order: -1;
+  }
+}
+
+/* ==========================================================================
    Cards
    ========================================================================== */
 
@@ -508,6 +667,74 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
   outline-color: var(--contrast) !important;
 }
 
+/* Static browsing-card focus; leave chapter and playback cards alone. */
+.layout-tv
+  .card:not(.chapterCard, :where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)).show-animation
+  > .cardBox {
+  transition: none !important;
+  will-change: auto !important;
+}
+.layout-tv
+  .card:not(.chapterCard, :where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)).show-animation:focus
+  > .cardBox {
+  transform: none !important;
+}
+.layout-tv
+  .card:not(.chapterCard, :where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *))
+  .cardScalable
+  .cardContent {
+  contain: strict !important;
+}
+.card:not(.chapterCard, :where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *))
+  :is(.cardOverlayContainer, .cardOverlayButton-hover) {
+  transition: opacity var(--motion) ease-out !important;
+}
+.card:not(.chapterCard, :where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *))
+  :is(.cardContent-shadow, .visualCardBox) {
+  box-shadow: none !important;
+}
+
+/* Align plain captions without changing logo/visual footers. */
+.card:not(.chapterCard, :where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *))
+  .cardBox:not(.visualCardBox)
+  > .cardFooter:not(.cardFooter-withlogo) {
+  padding: 0 var(--offset) var(--offset) !important;
+}
+.card:not(.chapterCard, :where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *))
+  .cardBox:not(.visualCardBox)
+  > .cardFooter:not(.cardFooter-withlogo)
+  .cardText {
+  padding: 0 !important;
+  line-height: 1.35;
+}
+.card:not(.chapterCard, :where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *))
+  .cardBox:not(.visualCardBox)
+  > .cardFooter:not(.cardFooter-withlogo)
+  .cardText
+  + .cardText {
+  margin-top: calc(var(--offset) / 2);
+}
+
+/* Outline the artwork or the entire visual-card panel. */
+.card:not(.chapterCard, :where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)) .cardBox.visualCardBox {
+  border: 0 !important;
+  border-radius: var(--radius) !important;
+  outline-offset: var(--offset) !important;
+  outline: var(--offset) solid transparent !important;
+}
+.card:not(.chapterCard, :where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)):is(:focus, :focus-within)
+  :is(.cardBox:not(.visualCardBox) .cardScalable, .cardBox.visualCardBox),
+.card:not(.chapterCard, :where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)).show-focus:hover
+  :is(.cardBox:not(.visualCardBox) .cardScalable, .cardBox.visualCardBox) {
+  outline-color: var(--contrast) !important;
+}
+@media (hover: hover) {
+  .card:not(.chapterCard, :where(#videoOsdPage *, .nowPlayingPlaylist *, .upNextContainer *)):hover
+    :is(.cardBox:not(.visualCardBox) .cardScalable, .cardBox.visualCardBox) {
+    outline-color: var(--contrast) !important;
+  }
+}
+
 /* ==========================================================================
    Modals
    ========================================================================== */
@@ -524,6 +751,23 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
 }
 .dialogContainer {
   background: transparent !important;
+}
+
+/* Preserve dialog completion events; keep the TV backdrop dim without blur. */
+.layout-tv .dialog,
+.layout-tv .dialogBackdrop {
+  will-change: auto !important;
+}
+.layout-tv .dialog {
+  animation-duration: var(--motion) !important;
+}
+.layout-tv .dialogBackdrop {
+  transition-duration: var(--motion) !important;
+}
+.layout-tv .dialogContainer,
+.layout-tv .MuiDialog-root > .MuiBackdrop-root {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
 
 /* Only full-screen overlays need blur. A single layer is cheaper than
@@ -876,7 +1120,10 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
 .MuiPopover-paper .MuiListItemButton-root {
   background: transparent !important;
 }
-:is(.MuiDialog-paper, .MuiPopover-paper) :is(.MuiMenuItem-root, .MuiListItemButton-root):is(.Mui-selected, [aria-selected="true"]):not(.Mui-disabled):not([aria-disabled="true"]) {
+:is(.MuiDialog-paper, .MuiPopover-paper)
+  :is(.MuiMenuItem-root, .MuiListItemButton-root):is(.Mui-selected, [aria-selected="true"]):not(.Mui-disabled):not(
+    [aria-disabled="true"]
+  ) {
   outline: var(--border) solid var(--focus) !important;
   outline-offset: calc(-1 * var(--border)) !important;
 }
@@ -900,7 +1147,13 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
   text-shadow: none !important;
 }
 .MuiDialog-paper button:not(:disabled):is(:focus, :hover, :active, .Mui-focusVisible),
-:is(.MuiDialog-paper, .MuiPopover-paper) :is(.MuiMenuItem-root, .MuiListItemButton-root):not(.Mui-disabled):not([aria-disabled="true"]):is(:focus, :hover, :active, .Mui-focusVisible) {
+:is(.MuiDialog-paper, .MuiPopover-paper)
+  :is(.MuiMenuItem-root, .MuiListItemButton-root):not(.Mui-disabled):not([aria-disabled="true"]):is(
+    :focus,
+    :hover,
+    :active,
+    .Mui-focusVisible
+  ) {
   outline: calc(1.5 * var(--border)) solid var(--contrast) !important;
   outline-offset: calc(-1.5 * var(--border)) !important;
   text-shadow: none !important;
@@ -981,7 +1234,7 @@ div:has(> .btnFilter) {
 }
 
 .alphaPicker,
-.alphaPicker-fixed-right  {
+.alphaPicker-fixed-right {
   display: none !important;
 }
 .padded-right-withalphapicker {

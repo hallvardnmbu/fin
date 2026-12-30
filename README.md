@@ -70,39 +70,3 @@ Set the Custom CSS field under **Dashboard → General → Branding** (`http://{
 ```
 
 Use an **absolute URL**, not a relative one as some clients fail to resolve relative `url()` paths for CSS injected dynamically into the page, but resolve absolute URLs correctly.
-
-## Popup styling
-
-The `Modals` section in `stylesheet.css` is the single place to maintain
-popup surfaces, headers, scrolling content, actions, remote focus and
-playback popups. Modals reuse the theme’s `--radius`, `--border`,
-`--spacing` and `--offset` for geometry. Panels use `--popup` and
-`--modal-edge`. Menu selections keep their background unchanged; the
-outline provides the hover, focus and active cue. A selected MUI value
-keeps a thinner outline when focus moves away. Menu rows keep `--radius` so the selection corners stay visibly
-rounded. Menu panels use `calc(var(--radius) + var(--offset) + var(--border))`
-to account for the actual inset; an anchored action-sheet content wrapper
-adds only the padding. This keeps the outer and inner corners concentric.
-
-Classic Jellyfin Web (including the 10.11.x TV layout) uses `formDialog`
-and `actionSheet` classes; Jellyfin 12.x Modern also uses MUI Dialog,
-Menu and Popover classes. Both get the same restrained panel, dividers
-and padded actions. Full-screen overlays are blurred when the browser
-supports the required CSS; otherwise the original dim backdrop is retained.
-Direct form footers remain outside the scrolling body. Footers nested
-inside a form stay in that form, sticky on supported mouse/touch clients
-and in normal flow on TV so directional navigation can reach them.
-No changes to Jellyfin's own focus, event, or dismissal handlers are needed.
-
-Suggested quick check after updating the imported CSS:
-
-- Desktop and phone: edit metadata, open a confirmation, open sort and
-  playback options, and scroll a long form. Verify Save/Cancel remain
-  readable and reachable, including with the on-screen keyboard open.
-- Tizen (classic): open the same menus, move focus with the remote, scroll
-  to the last option/Save, and use Back to close. Check that the active
-  focus outline is visible and playback menus do not obscure the video.
-  Menu icons and rows must remain transparent when hovered or focused;
-  check that the first and last outline corners align with the panel.
-- Modern: open an MUI confirmation and library popover; ensure normal
-  (non-popup) lists are unaffected.
