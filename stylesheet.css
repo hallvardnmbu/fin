@@ -512,29 +512,6 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
 .layout-desktop #itemDetailPage .mainDetailButtons {
   flex: 0 1 auto;
 }
-#itemDetailPage .mainDetailButtons > .btnPlay {
-  flex-direction: row;
-  background: var(--contrast) !important;
-  color: var(--background) !important;
-  font-weight: 600;
-  text-shadow: none !important;
-  white-space: normal;
-  overflow-wrap: break-word;
-}
-#itemDetailPage .mainDetailButtons > .btnPlay .detailButton-icon {
-  color: inherit !important;
-  text-shadow: none !important;
-}
-#itemDetailPage .mainDetailButtons > .btnPlay::after {
-  content: attr(title);
-  margin-inline-start: var(--offset);
-  font-size: 0.9em;
-  min-width: 0;
-}
-#itemDetailPage .mainDetailButtons > .btnPlay:not(:disabled):hover,
-#itemDetailPage .mainDetailButtons > .btnPlay:not(:disabled):focus {
-  background: var(--focus) !important;
-}
 #itemDetailPage .detailSectionContent .overview {
   max-width: 68ch;
   line-height: 1.5;
