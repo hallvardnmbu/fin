@@ -776,6 +776,12 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
   margin: 0 !important;
   overflow-y: auto !important;
 }
+/* Preserve the top gutter below a title/description while the list scrolls.
+ * The panel's existing padding already covers titleless menus. */
+.actionSheetTitle + .actionSheetScroller,
+.actionSheetText + .actionSheetScroller {
+  margin-top: var(--offset) !important;
+}
 .actionsheet-fullscreen .actionSheetContent {
   flex: 0 1 auto !important;
   align-self: center !important;
