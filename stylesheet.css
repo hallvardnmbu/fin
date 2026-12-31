@@ -105,7 +105,6 @@ body {
 .actionSheetContent,
 .dialogContentInner,
 .subtitleSyncContainer,
-.upNextContainer,
 .MuiDialog-paper,
 .MuiPopover-paper,
 .MuiMenu-paper,
@@ -786,8 +785,7 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
 .actionSheetContent,
 .MuiDialog-paper,
 .MuiPopover-paper,
-.subtitleSyncContainer,
-.upNextContainer {
+.subtitleSyncContainer {
   box-sizing: border-box !important;
   color: var(--text) !important;
   background: var(--background) !important;
@@ -1175,30 +1173,30 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
   min-width: 0 !important;
   width: 28em !important;
 }
+/* Next episode. */
 .upNextContainer {
-  max-width: 92vw !important;
+  color: var(--focus) !important;
+  background: var(--transparent) !important;
+
+  border: var(--border) solid var(--focus) !important;
+  border-radius: calc(2 * var(--radius)) !important;
 }
 .upNextContainer.upNextDialog h2 {
   display: flex !important;
-  flex-direction: column !important;
+  flex-direction: column !important; /* Force countdown on next line/below */
   font-size: 1em !important;
 }
 .upNextContainer .upNextDialog-countdownText {
   color: var(--focus) !important;
   font-size: 2em !important;
 }
-.upNextDialog-title,
 .upNextDialog-buttons {
-  max-width: 100% !important;
-}
-.upNextDialog-buttons {
-  flex-wrap: wrap;
+  margin-top: unset !important;
+  gap: 1em !important;
 }
 .upNextDialog-buttons button {
-  margin: var(--offset) !important;
-  padding: var(--radius) calc(var(--spacing) - var(--offset)) !important;
-  border-radius: var(--radius) !important;
-  border: var(--border) solid var(--modal-edge) !important;
+  margin: unset !important;
+  padding: unset !important;
 }
 
 @media (max-width: 40em) {
