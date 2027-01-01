@@ -1239,3 +1239,10 @@ div:has(> .btnFilter) {
   /* Presumably the same as the padded-left class. */
   padding-right: max(env(safe-area-inset-left), 3.3%) !important;
 }
+
+.mediaInfoOfficialRating {
+  font-size: 0.75em !important;
+  color: var(--text) !important;
+  background: transparent !important;
+  border: var(--border) solid var(--edge) !important;
+}
