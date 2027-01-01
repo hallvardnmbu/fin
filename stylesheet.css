@@ -1177,6 +1177,7 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
 .upNextContainer {
   color: var(--focus) !important;
   background: var(--transparent) !important;
+  backdrop-filter: blur(var(--offset));
 
   border: var(--border) solid var(--focus) !important;
   border-radius: calc(2 * var(--radius)) !important;
