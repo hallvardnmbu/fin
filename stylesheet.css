@@ -9,13 +9,12 @@
   --background: #050505;
   --popup: #0f0f0f;
   --transparent: #00000040;
+  --edge: #383838;
 
   --text: #b0b0b0;
   --focus: #aaaaaa;
   --contrast: #e0e0e0;
-  --glow: #822659;
-
-  --modal-edge: #383838;
+  --glow: var(--edge);
 
   --jf-palette-primary-main: var(--text);
   --jf-palette-primary-light: var(--text);
@@ -549,7 +548,7 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
 #itemDetailPage .trackSelections {
   margin: var(--spacing) 0;
   padding-top: var(--radius);
-  border-top: var(--border) solid var(--modal-edge);
+  border-top: var(--border) solid var(--edge);
 }
 #itemDetailPage .trackSelections .selectContainer,
 #itemDetailPage .trackSelections .detailTrackSelect {
@@ -790,7 +789,7 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
   color: var(--text) !important;
   background: var(--background) !important;
   background-image: none !important;
-  border: var(--border) solid var(--modal-edge) !important;
+  border: var(--border) solid var(--edge) !important;
   border-radius: var(--radius) !important;
   box-shadow: 0 0.75em 2em rgba(0, 0, 0, 0.35) !important;
 }
@@ -829,7 +828,7 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
   padding: var(--spacing) !important;
   color: var(--contrast) !important;
   background: var(--background) !important;
-  border-bottom: var(--border) solid var(--modal-edge) !important;
+  border-bottom: var(--border) solid var(--edge) !important;
   font-weight: 600 !important;
 }
 .formDialog .formDialogHeader {
@@ -881,7 +880,7 @@ button:is(:hover, .show-focus:focus) :is(.playstatebutton-icon-played, .ratingbu
   justify-content: flex-end !important;
   flex-wrap: wrap !important;
   background: var(--background) !important;
-  border-top: var(--border) solid var(--modal-edge) !important;
+  border-top: var(--border) solid var(--edge) !important;
 }
 .formDialog .formDialogFooter {
   position: static !important;
@@ -917,7 +916,7 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
   margin: var(--offset) !important;
   padding: var(--radius) var(--spacing) !important;
   border-radius: var(--radius) !important;
-  border: var(--border) solid var(--modal-edge) !important;
+  border: var(--border) solid var(--edge) !important;
   background: transparent !important;
   color: var(--contrast) !important;
   white-space: normal !important;
@@ -960,7 +959,7 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
 .dialog.promptDialog .promptDialogButton {
   margin: var(--offset) !important;
   padding: var(--radius) calc(var(--spacing) - var(--offset)) !important;
-  border: var(--border) solid var(--modal-edge) !important;
+  border: var(--border) solid var(--edge) !important;
   border-radius: var(--radius) !important;
   white-space: normal !important;
 }
@@ -976,7 +975,7 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
   overflow: hidden !important;
 }
 .dialog.actionsheet-not-fullscreen {
-  border: var(--border) solid var(--modal-edge) !important;
+  border: var(--border) solid var(--edge) !important;
   background: var(--background) !important;
   border-radius: calc(var(--radius) + var(--offset) + var(--border)) !important;
   box-shadow: 0 0.75em 2em rgba(0, 0, 0, 0.35) !important;
@@ -999,7 +998,7 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
   font-weight: 600 !important;
   margin: 0 !important;
   padding: calc(var(--spacing) - var(--offset)) !important;
-  border-bottom: var(--border) solid var(--modal-edge) !important;
+  border-bottom: var(--border) solid var(--edge) !important;
   align-self: stretch !important;
   overflow-wrap: break-word;
 }
@@ -1043,7 +1042,7 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
 }
 .actionsheetDivider {
   height: var(--border) !important;
-  background: var(--modal-edge) !important;
+  background: var(--edge) !important;
 }
 .dialog .actionSheetMenuItem {
   min-height: 2.65em !important;
@@ -1177,7 +1176,7 @@ html:not(.layout-tv) .formDialogContent .formDialogFooter {
 .upNextContainer {
   color: var(--focus) !important;
   background: var(--transparent) !important;
-  backdrop-filter: blur(var(--offset));
+  backdrop-filter: blur(var(--offset)) !important;
 
   border: var(--border) solid var(--focus) !important;
   border-radius: calc(2 * var(--radius)) !important;
